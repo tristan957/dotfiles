@@ -25,10 +25,21 @@
 in {
   programs.toolbox.kiro.cli.enable = true;
 
-  home.file = {
-    ".kiro/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/skills";
-    ".kiro/settings/mcp.json".source = json.generate "mcp.json" {
+  home.file.".kiro/skills".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.agents/skills";
+
+  # `aim sandbox` (the kiro-cli launcher) rewrites its own `creds-agent` entry
+  # in mcp.json on every launch, with a per-run injection id, so the file has to
+  # be a writable copy rather than a read-only store symlink. That entry is
+  # owned by aim, so it is not defined here.
+  home.activation.kiroMcpConfig = let
+    file = json.generate "mcp.json" {
       mcpServers = lib.mapAttrs toKiro config.programs.mcp.servers;
     };
-  };
+    target = "${config.home.homeDirectory}/.kiro/settings/mcp.json";
+  in
+    lib.hm.dag.entryAfter ["linkGeneration"] ''
+      run mkdir -p ${lib.escapeShellArg (dirOf target)}
+      run rm -f ${lib.escapeShellArg target}
+      run install -m 644 ${file} ${lib.escapeShellArg target}
+    '';
 }
