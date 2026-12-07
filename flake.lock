@@ -80,11 +80,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796227281,
-        "narHash": "sha256-l5CoMxw+zfj5FiLOXo+c1LdK2+1daO8CZo9dr8cc5ZE=",
+        "lastModified": 1796619730,
+        "narHash": "sha256-oTnQZxyHhr3Gi29Qv6jkeM8pAI1H3qezzf3M7te2+pQ=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "59203fe21486d6b9db18b5b1dcf6a3e6d5dac8b3",
+        "rev": "b477e688fdb29844e805cc87dd2417875fbdb853",
         "type": "github"
       },
       "original": {
@@ -106,11 +106,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796052105,
-        "narHash": "sha256-1hXBJnvuUoOtam7EEl9yuUKBxwp3bMKYP1+oHBIFiFE=",
+        "lastModified": 1796523136,
+        "narHash": "sha256-b1ns12d6cTzX8H8xcX1c7NNoJmoK65LyuE1RDDFVOMM=",
         "owner": "nix-community",
         "repo": "nix-direnv",
-        "rev": "0f29361cbbabeca702dcde635fefd38bec6bef76",
+        "rev": "0148cb18c0952201a792f2b75cacb4fe18f0e9de",
         "type": "github"
       },
       "original": {
@@ -121,11 +121,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1796090349,
-        "narHash": "sha256-5srci57zsJ5GoJXaLjCpxTUI/D8FJTt+uDCcC4gMcC0=",
+        "lastModified": 1796307004,
+        "narHash": "sha256-sIqF3AGEo0BfrfsKxVQ5jdtEAwMInffjfJ5QCdL83lw=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "478c8314389ef60a6286b825d8ab363ab62f73bd",
+        "rev": "9166c1c574e359658c018c4a8a852ded7e553a18",
         "type": "github"
       },
       "original": {
@@ -142,10 +142,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1796160584,
-        "narHash": "sha256-VBCMpCG0e1jDd5Zm70mCsSslwLnMlc8kJEENBbZMoiY=",
+        "lastModified": 1796664506,
+        "narHash": "sha256-IjGCdrABl/8wEnGmaO1qi66u5zA3wWJ7lI8P6PVBvmo=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/0.1.0-snapshot.2870.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3045.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -187,11 +187,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795894162,
-        "narHash": "sha256-gd/ELBtxxNGVD6f4pGBsQw3E/Yd6u0qfbZHT2E7NGvQ=",
+        "lastModified": 1796276933,
+        "narHash": "sha256-E2C564piKu5af5zZVZh2xQjz/eH45Dj8o8xRGfzT5L0=",
         "owner": "numtide",
         "repo": "treefmt-nix",
-        "rev": "36bb2486e0426bb2b4bee60f62378aa45f8a74e2",
+        "rev": "6a8b297e5511e51b6da5b6c72de8ff85aba1dcaf",
         "type": "github"
       },
       "original": {
