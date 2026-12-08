@@ -13,6 +13,15 @@ function M.first_existing(paths)
   return nil
 end
 
+--- Resolve symlinks in a path and normalize it. Unlike vim.uv.fs_realpath(),
+--- the path doesn't have to exist.
+---@param path string
+---@return string
+---@nodiscard
+function M.realpath(path)
+  return vim.fs.normalize(vim.fn.resolve(path))
+end
+
 ---Paths that can largely be ignored when searching the filesystem
 M.largely_irrelevant_paths = {
   ".cache/clangd",
