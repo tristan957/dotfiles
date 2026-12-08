@@ -1,4 +1,4 @@
---Make sure that we actually have randomness in the config
+-- Make sure that we actually have randomness in the config
 math.randomseed(vim.uv.hrtime())
 
 local lazy_path = vim.fs.joinpath(vim.fn.stdpath("data") --[[@as string]], "lazy", "lazy.nvim")
