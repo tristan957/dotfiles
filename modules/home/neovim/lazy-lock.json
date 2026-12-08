@@ -15,6 +15,7 @@
   "mini.icons": { "branch": "main", "commit": "5d58117d176c133f4cb5585ec8cb3450881c89a0" },
   "mini.misc": { "branch": "main", "commit": "f2690f2d2b0f3dceaa4ead03695bbb8d00306f2a" },
   "mini.move": { "branch": "main", "commit": "640f7e3524e4d749d4dcaf1b462d974c3d38bd73" },
+  "mini.sessions": { "branch": "main", "commit": "eb8f08cef4c64acb8a82ebecd3b51e0b8e54b692" },
   "mini.statuscolumn": { "branch": "main", "commit": "f071575b69002f59a4a58d10c1ece85dff8c2c5f" },
   "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "mini.trailspace": { "branch": "main", "commit": "50b96b876a3d599d7d61696ba947ac02f890ab74" },
