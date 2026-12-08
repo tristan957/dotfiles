@@ -4,7 +4,7 @@
   pkgs,
   ...
 }: let
-  inherit (pkgs.stdenv.hostPlatform) isDarwin isLinux;
+  inherit (pkgs.stdenv.hostPlatform) isLinux;
 
   rexExtended = inputs.rex.packages.${pkgs.stdenv.hostPlatform.system}.rex.overrideAttrs (old: {
     nativeBuildInputs = (old.nativeBuildInputs or []) ++ [pkgs.installAgentSkills pkgs.installShellFiles];
@@ -34,11 +34,7 @@ in {
         then rexExtended
         else null;
       sshGuard = false;
-      # The config is for the app, which is macOS only at the moment
-      config =
-        if isDarwin
-        then ./init.lua
-        else null;
+      config = ./init.lua;
     };
 
     # The server is distributed on macOS via the app
