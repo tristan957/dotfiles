@@ -1,4 +1,4 @@
-local group = vim.api.nvim_create_augroup("tristan957_lsp", { clear = true })
+local group = vim.api.nvim_create_augroup("lsp", { clear = true })
 
 vim.lsp.log.set_level("OFF")
 
@@ -53,16 +53,6 @@ vim.lsp.enable({
   "vimls",
   "yamlls",
   "zls",
-})
-
-vim.api.nvim_create_autocmd("BufWritePre", {
-  desc = "Format on save",
-  group = group,
-  callback = function(ev)
-    local formatting = require("tristan957.lsp.formatting")
-
-    formatting.format(ev.buf)
-  end,
 })
 
 vim.api.nvim_create_autocmd("LspProgress", {
@@ -123,7 +113,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Highlight references to the symbol under the cursor
     if client:supports_method("textDocument/documentHighlight", ev.buf) then
       local highlight_group =
-        vim.api.nvim_create_augroup("tristan957_lsp_highlight_" .. ev.buf, { clear = true })
+        vim.api.nvim_create_augroup("lsp_highlight_" .. ev.buf, { clear = true })
 
       vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
         group = highlight_group,
