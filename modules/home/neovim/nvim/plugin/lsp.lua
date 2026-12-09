@@ -4,7 +4,6 @@ vim.lsp.log.set_level("OFF")
 
 vim.lsp.enable({
   "ast_grep",
-  -- "basedpyright",
   "bashls",
   "biome",
   "blueprint_ls",
@@ -34,7 +33,6 @@ vim.lsp.enable({
   "nushell",
   "postgres_lsp",
   -- "pyrefly",
-  -- "pyright",
   "ruff",
   "rust_analyzer",
   "stylua",
