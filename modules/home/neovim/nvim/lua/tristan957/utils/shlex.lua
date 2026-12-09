@@ -3,6 +3,7 @@ local M = {}
 --- Split a string into arguments, respecting quotes and escapes (shlex.split equivalent)
 ---@param s string
 ---@return string[]
+---@nodiscard
 function M.split(s)
   local args = {}
 

@@ -13,6 +13,8 @@ local M = {}
 --- Wrap a command array in systemd-run(1)
 ---@param cmd string[]
 ---@param options SystemdRunOptions?
+---@return string[]
+---@nodiscard
 M.run_command_line = function(cmd, options)
   local wrapper = { "systemd-run" }
   local o = options or {}

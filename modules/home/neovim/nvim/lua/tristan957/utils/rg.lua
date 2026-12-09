@@ -5,6 +5,7 @@ local fs = require("tristan957.utils.fs")
 --- rg(1) command which will return files in a project
 ---@param ignore_largely_irrelevant_paths boolean
 ---@return string[]
+---@nodiscard
 M.project_files = function(ignore_largely_irrelevant_paths)
   local cmd = {
     "rg",
@@ -34,6 +35,7 @@ end
 --- rg(1) command which will take a grep expression
 ---@param ignore_largely_irrelevant_paths boolean
 ---@return string[]
+---@nodiscard
 M.grep = function(ignore_largely_irrelevant_paths)
   local cmd = {
     "rg",

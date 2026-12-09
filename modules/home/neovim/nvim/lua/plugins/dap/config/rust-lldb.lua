@@ -7,6 +7,7 @@
 -- at the wrapper; instead we replicate its two commands via `initCommands`,
 -- which `lldb-dap` runs at the same point in the session lifecycle.
 ---@return string[]
+---@nodiscard
 local function rust_init_commands()
   local result = vim.system({ "rustc", "--print", "sysroot" }):wait()
   if result.code ~= 0 then

@@ -1,6 +1,7 @@
 --- Ask devenv for the nixd settings of the project at `root_dir`
 ---@param root_dir string
 ---@return table?
+---@nodiscard
 local function devenv_settings(root_dir)
   local ok, res = pcall(function()
     return vim.system({ "devenv", "lsp", "--print-config" }, { cwd = root_dir, text = true }):wait()

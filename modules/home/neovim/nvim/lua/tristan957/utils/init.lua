@@ -12,6 +12,7 @@ end
 ---@param prefix string
 ---@param tbl string[]
 ---@return string[]
+---@nodiscard
 M.prepend = function(prefix, tbl)
   local arr = {}
   for _, e in ipairs(tbl) do

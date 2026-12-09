@@ -5,6 +5,7 @@ local fs = require("tristan957.utils.fs")
 --- fd(1) command which will return files in a project
 ---@param ignore_largely_irrelevant_paths boolean
 ---@return string[]
+---@nodiscard
 M.project_files = function(ignore_largely_irrelevant_paths)
   local cmd = {
     "fd",

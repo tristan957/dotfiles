@@ -3,6 +3,7 @@ local M = {}
 --- Return the first path that exists, or nil if none exist
 ---@param paths string[]
 ---@return string|nil
+---@nodiscard
 function M.first_existing(paths)
   for _, path in ipairs(paths) do
     if vim.fn.filereadable(path) == 1 then
@@ -46,6 +47,7 @@ M.largely_irrelevant_paths = {
 ---@param name string
 ---@param dir string?
 ---@return string?
+---@nodiscard
 M.find_directory = function(name, dir)
   local path = vim.fs.joinpath(dir or vim.env.PWD, name)
   if vim.fn.isdirectory(path) == 1 then

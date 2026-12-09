@@ -2,6 +2,7 @@ local M = {}
 
 --- Get the cache-dir setting from poetry.
 ---@return string?
+---@nodiscard
 M.cache_dir = function()
   local cmd = vim.system({ "poetry", "config", "cache-dir" }):wait()
   if cmd.code ~= 0 then
@@ -13,6 +14,7 @@ end
 
 --- Get the virtualenvs.path setting from poetry.
 ---@return string?
+---@nodiscard
 M.virtualenvs_path = function()
   local cmd = vim.system({ "poetry", "config", "virtualenvs.path" }):wait()
   if cmd.code ~= 0 then
@@ -56,6 +58,7 @@ end
 --- Is the directory a Poetry workspace?
 ---@param dir string
 ---@return boolean
+---@nodiscard
 M.is_workspace = function(dir)
   return vim.uv.fs_stat(vim.fs.joinpath(dir, "poetry.lock")) ~= nil
 end
@@ -63,6 +66,7 @@ end
 --- Build a command line with `poetry run`.
 ---@param cmd string[]
 ---@return string[]
+---@nodiscard
 M.run_command_line = function(cmd)
   return {
     "poetry",

@@ -88,6 +88,7 @@ vim.g.omni_sql_no_default_maps = 1
 
 ---@param name string
 ---@return string
+---@nodiscard
 local function runtimepath(name)
   return vim.fs.joinpath(vim.fn.stdpath("config") --[[@as string]], "runtimepaths", name)
 end
