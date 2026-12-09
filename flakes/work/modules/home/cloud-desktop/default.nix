@@ -1,9 +1,35 @@
-{lib, ...}: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}: let
+  fish = "${config.home.profileDirectory}/bin/fish";
+
+  # The account lives in SSSD and its shell can only be changed by IT, who
+  # won't necessarily give us fish. Rex starts every terminal with the shell
+  # that `getent passwd` reports, so answer for our own entry with fish.
+  # Anything else goes to the real getent untouched, as does everything run
+  # inside a Rex terminal (the server has no REX_BLOCK, terminals do), since
+  # the shim stays on their PATH.
+  getent = pkgs.writeShellScriptBin "getent" ''
+    if [ -z "$REX_BLOCK" ] && [ "$1" = passwd ] && { [ "$2" = "$(${pkgs.coreutils}/bin/id -un)" ] || [ "$2" = "$(${pkgs.coreutils}/bin/id -u)" ]; }; then
+      line=$(/usr/bin/getent "$@") || exit $?
+      printf '%s\n' "''${line%:*}:${fish}"
+      exit 0
+    fi
+    exec /usr/bin/getent "$@"
+  '';
+in {
   home.sessionVariables = {
     AWS_EC2_METADATA_DISABLED = "true";
     BRAZIL_WORKSPACE_DEFAULT_LAYOUT = "short";
     CLOUD_DESKTOP = "1";
   };
+
+  # Rex looks up getent on its own PATH. This is the PATH the user manager
+  # gives the service, with the shim in front.
+  services.rex.environment.PATH = "${getent}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin";
 
   # Exec into fish as soon as possible in Cloud Desktops
   programs.zsh.initContent =
