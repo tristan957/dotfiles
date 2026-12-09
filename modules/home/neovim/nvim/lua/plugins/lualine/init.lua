@@ -58,13 +58,12 @@ return {
       lualine_z = { "location" },
     },
     extensions = {
-      require("plugins.lualine.extensions.snacks_dashboard"),
+      require("plugins.lualine.extensions.ministarter"),
       "fugitive",
       "lazy",
       "man",
       "oil",
       "quickfix",
-      "trouble",
     },
   },
 }

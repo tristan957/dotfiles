@@ -27,7 +27,6 @@ end
 
 vim.opt.runtimepath:append(rtp)
 
-Snacks.notifier.notify("Loaded runtimepath", vim.log.levels.INFO, {
-  icon = "󱁿",
+vim.notify("Loaded runtimepath", vim.log.levels.INFO, {
   title = "Project Settings",
 })

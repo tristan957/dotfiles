@@ -11,6 +11,5 @@ ignore = {
 read_globals = {
   "chcompdb",
   "rex",
-  "Snacks",
   "vim",
 }

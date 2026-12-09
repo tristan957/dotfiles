@@ -11,5 +11,9 @@ return {
     MiniMisc.setup_restore_cursor({
       center = true,
     })
+
+    vim.keymap.set("n", "ZM", function()
+      MiniMisc.zoom()
+    end, { desc = "Zoom buffer" })
   end,
 }

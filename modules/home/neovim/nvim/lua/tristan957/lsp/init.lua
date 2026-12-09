@@ -83,7 +83,7 @@ vim.api.nvim_create_autocmd("LspProgress", {
 vim.api.nvim_create_autocmd("LspAttach", {
   group = group,
   callback = function(ev)
-    local picker = require("tristan957.picker")
+    local pickers = require("mini.extra").pickers
 
     local client = vim.lsp.get_client_by_id(ev.data.client_id)
     assert(client ~= nil)
@@ -97,16 +97,45 @@ vim.api.nvim_create_autocmd("LspAttach", {
       )
     end
 
-    map("n", "gd", picker.lsp_definitions, "Goto definitions")
-    map("n", "gD", picker.lsp_declarations, "Goto declarations")
-    map("n", "g(", picker.lsp_incoming_calls, "Show incoming calls")
-    map("n", "g)", picker.lsp_outgoing_calls, "Show outgoing calls")
-    map("n", "grr", picker.lsp_references, "Show references")
+    map("n", "gd", function()
+      pickers.lsp({ scope = "definition" })
+    end, "Goto definitions")
+    map("n", "gD", function()
+      pickers.lsp({ scope = "declaration" })
+    end, "Goto declarations")
+    map("n", "g(", vim.lsp.buf.incoming_calls, "Show incoming calls")
+    map("n", "g)", vim.lsp.buf.outgoing_calls, "Show outgoing calls")
+    map("n", "grr", function()
+      pickers.lsp({ scope = "references" })
+    end, "Show references")
     map("n", "gra", vim.lsp.buf.code_action, "View code actions")
-    -- map("n", "grt", picker.lsp_type_definitions, "Goto type definition")
+    -- map("n", "grt", function()
+    --   pickers.lsp({ scope = "type_definition" })
+    -- end, "Goto type definition")
     -- map("n", "grx", vim.lsp.codelens.run, "Run code lens")
-    map("n", "gO", picker.lsp_document_symbols, "Search document symbols")
-    map("n", "go", picker.lsp_workspace_symbols, "Search workspace symbols")
+    map("n", "gO", function()
+      pickers.lsp({ scope = "document_symbol" })
+    end, "Search document symbols")
+    map("n", "go", function()
+      pickers.lsp({ scope = "workspace_symbol_live" })
+    end, "Search workspace symbols")
+
+    -- Highlight references to the symbol under the cursor
+    if client:supports_method("textDocument/documentHighlight", ev.buf) then
+      local highlight_group =
+        vim.api.nvim_create_augroup("tristan957_lsp_highlight_" .. ev.buf, { clear = true })
+
+      vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+        group = highlight_group,
+        buffer = ev.buf,
+        callback = vim.lsp.buf.document_highlight,
+      })
+      vim.api.nvim_create_autocmd({ "CursorMoved", "CursorMovedI", "BufLeave" }, {
+        group = highlight_group,
+        buffer = ev.buf,
+        callback = vim.lsp.buf.clear_references,
+      })
+    end
 
     -- Enable codelens
     if client:supports_method("textDocument/codeLens", ev.buf) then

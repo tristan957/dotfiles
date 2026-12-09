@@ -8,6 +8,6 @@ M.sections = {
   lualine_a = { BufferName },
 }
 
-M.filetypes = { "snacks_dashboard" }
+M.filetypes = { "ministarter" }
 
 return M
