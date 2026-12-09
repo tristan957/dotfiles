@@ -13,7 +13,6 @@ return {
     -- vim.keymap.set("n", "[x", "<Plug>(diffs-conflict-prev)")
 
     vim.api.nvim_create_autocmd("FileType", {
-      group = vim.api.nvim_create_augroup("tristan957_diffs", { clear = true }),
       pattern = { "diff" },
       callback = function(event)
         require("diffs").attach(event.buf)

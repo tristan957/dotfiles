@@ -2,8 +2,6 @@
 ---@module "nvim-treesitter"
 ---@module "treesitter-context"
 
-local group = vim.api.nvim_create_augroup("tristan957_treesitter", { clear = true })
-
 ---@type LazySpec
 return {
   {
@@ -178,7 +176,6 @@ return {
       } --[[@as InstallOptions]])
 
       vim.api.nvim_create_autocmd("FileType", {
-        group = group,
         callback = function(ev)
           local filetype = ev.match
 
@@ -218,7 +215,6 @@ return {
       context.setup(opts)
 
       vim.api.nvim_create_autocmd("FileType", {
-        group = group,
         desc = "Add buffer local keymaps for interacting with nvim-treesitter-context",
         callback = function(ev)
           if not require("tristan957.treesitter").has_parser(vim.bo[ev.buf].filetype) then
