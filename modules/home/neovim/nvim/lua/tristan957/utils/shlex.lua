@@ -1,6 +1,6 @@
 local M = {}
 
----Split a string into arguments, respecting quotes and escapes (shlex.split equivalent)
+--- Split a string into arguments, respecting quotes and escapes (shlex.split equivalent)
 ---@param s string
 ---@return string[]
 function M.split(s)

@@ -1,4 +1,4 @@
----Ask devenv for the nixd settings of the project at `root_dir`
+--- Ask devenv for the nixd settings of the project at `root_dir`
 ---@param root_dir string
 ---@return table?
 local function devenv_settings(root_dir)

@@ -131,9 +131,9 @@ vim.api.nvim_create_autocmd("LspAttach", {
     end
 
     -- Enable completion
-    --if client:supports_method("textDocument/completion") then
+    -- if client:supports_method("textDocument/completion") then
     --  vim.lsp.completion.enable(true, client.id, ev.buf, { autotrigger = true })
-    --end
+    -- end
 
     -- Enable document coloring
     if client:supports_method("textDocument/documentColor", ev.buf) then

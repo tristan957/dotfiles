@@ -34,7 +34,7 @@ local ls_markers = {
   zls = true,
 }
 
----Format the buffer using the first available LSP client that supports formatting
+--- Format the buffer using the first available LSP client that supports formatting
 ---@param bufnr integer
 M.format = function(bufnr)
   local client = formatters[bufnr]

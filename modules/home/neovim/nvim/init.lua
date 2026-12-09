@@ -82,7 +82,7 @@ vim.g.c_syntax_for_h = true
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 vim.g.markdown_fenced_languages = {
-  "ts=typescript", --Because of Deno's language server
+  "ts=typescript", -- Because of Deno's language server
 }
 vim.g.omni_sql_no_default_maps = 1
 

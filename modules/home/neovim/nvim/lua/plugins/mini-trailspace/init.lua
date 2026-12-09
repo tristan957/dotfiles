@@ -17,7 +17,7 @@ return {
           return
         end
 
-        --If we ask for trailing whitespace, respect it
+        -- If we ask for trailing whitespace, respect it
         if string.find(vim.bo[ev.buf].formatoptions, "w") ~= nil then
           return
         end

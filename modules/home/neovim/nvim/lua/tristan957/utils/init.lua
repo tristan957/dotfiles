@@ -8,7 +8,7 @@ M.vcountify = function(func, ...)
   end
 end
 
----Prepend prefix to all element in a table
+--- Prepend prefix to all element in a table
 ---@param prefix string
 ---@param tbl string[]
 ---@return string[]

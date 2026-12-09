@@ -1,6 +1,6 @@
 local M = {}
 
----Prepend a path to the PATH environment variable
+--- Prepend a path to the PATH environment variable
 ---@param path string
 ---@return string
 M.prepend_to_path = function(path)

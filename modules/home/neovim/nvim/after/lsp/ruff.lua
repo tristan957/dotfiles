@@ -3,7 +3,7 @@ return {
   cmd = function(dispatchers, _)
     local cmd = { "ruff", "server" }
 
-    --We are already in the virtual environment, so skip the setup
+    -- We are already in the virtual environment, so skip the setup
     if vim.env.VIRTUAL_ENV == nil then
       local poetry = require("tristan957.utils.poetry")
 

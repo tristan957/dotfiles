@@ -1,6 +1,6 @@
 local M = {}
 
----Return the first path that exists, or nil if none exist
+--- Return the first path that exists, or nil if none exist
 ---@param paths string[]
 ---@return string|nil
 function M.first_existing(paths)
@@ -22,7 +22,7 @@ function M.realpath(path)
   return vim.fs.normalize(vim.fn.resolve(path))
 end
 
----Paths that can largely be ignored when searching the filesystem
+--- Paths that can largely be ignored when searching the filesystem
 M.largely_irrelevant_paths = {
   ".cache/clangd",
   ".clangd",
@@ -42,7 +42,7 @@ M.largely_irrelevant_paths = {
   "target",
 }
 
----Find a directory by name relative to a base directory
+--- Find a directory by name relative to a base directory
 ---@param name string
 ---@param dir string?
 ---@return string?

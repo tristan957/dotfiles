@@ -1,4 +1,4 @@
----Run chcompdb(1) to change the compilation database
+--- Run chcompdb(1) to change the compilation database
 ---@param compdb string
 local function chcompdb(compdb)
   vim.system({ "chcompdb", "--quiet", compdb }, {}, function(o)

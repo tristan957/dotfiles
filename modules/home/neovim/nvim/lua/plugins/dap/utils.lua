@@ -1,6 +1,6 @@
 local M = {}
 
----Prompt for arguments and parse them using shlex-style splitting
+--- Prompt for arguments and parse them using shlex-style splitting
 ---@return string[]
 M.args = function()
   local co = coroutine.running()
@@ -14,7 +14,7 @@ M.args = function()
   return require("tristan957.utils.shlex").split(input or "")
 end
 
----Prompt for executable name and pick a process
+--- Prompt for executable name and pick a process
 ---@return number
 M.pid = function()
   local co = coroutine.running()

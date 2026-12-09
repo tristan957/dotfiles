@@ -1,6 +1,6 @@
 local M = {}
 
----Get the XDG_CONFIG_HOME path
+--- Get the XDG_CONFIG_HOME path
 ---@return string
 M.config_home = function()
   local dir = vim.uv.os_getenv("XDG_CONFIG_HOME")
@@ -11,7 +11,7 @@ M.config_home = function()
   return vim.fs.joinpath(vim.fn.getenv("HOME"), ".config")
 end
 
----Get the XDG_DATA_HOME path
+--- Get the XDG_DATA_HOME path
 ---@return string
 M.data_home = function()
   local dir = vim.uv.os_getenv("XDG_DATA_HOME")

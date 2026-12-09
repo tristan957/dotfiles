@@ -1,6 +1,6 @@
 local M = {}
 
----Prompt the user to select an LSP client, then invoke the callback.
+--- Prompt the user to select an LSP client, then invoke the callback.
 ---@param clients vim.lsp.Client[]
 ---@param opts { prompt?: string }
 ---@param callback fun(client: vim.lsp.Client)

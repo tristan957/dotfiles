@@ -5,7 +5,7 @@ local M = {}
 M.find = function(callback)
   local poetry = require("tristan957.utils.poetry")
 
-  --We are already in the virtual environment, so skip the setup.
+  -- We are already in the virtual environment, so skip the setup.
   if vim.env.VIRTUAL_ENV ~= nil then
     callback("python3")
     return
