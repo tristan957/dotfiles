@@ -20,6 +20,19 @@
     fi
     exec /usr/bin/getent "$@"
   '';
+
+  # $HOME, on Cloud Desktops, is a symlink to /local/home/<user>. When Rex
+  # resumes a session, it restores the working directory to the resolved path.
+  # Let's go back to the original path under $HOME.
+  posixLogicalCwd = ''
+    __real_home=$(realpath -- "$HOME")
+    if [ "$__real_home" != "$HOME" ]; then
+      case $PWD in
+        "$__real_home" | "$__real_home"/*) cd -- "$HOME''${PWD#"$__real_home"}" ;;
+      esac
+    fi
+    unset __real_home
+  '';
 in {
   home.sessionVariables = {
     AWS_EC2_METADATA_DISABLED = "true";
@@ -32,12 +45,42 @@ in {
   services.rex.environment.PATH = "${getent}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin";
 
   # Exec into fish as soon as possible in Cloud Desktops
-  programs.zsh.initContent =
-    lib.mkBefore
-    # zsh
+  programs.zsh.initContent = lib.mkMerge [
+    (lib.mkBefore
+      # zsh
+      ''
+        if command -v fish &>/dev/null; then
+          exec env SHELL="$(which fish)" fish --login
+        fi
+      '')
+    (lib.mkAfter
+      # zsh
+      ''
+        ${posixLogicalCwd}
+      '')
+  ];
+
+  programs.bash.initExtra = ''
+    ${posixLogicalCwd}
+  '';
+
+  # See posixLogicalCwd above
+  programs.fish.interactiveShellInit =
+    # fish
     ''
-      if command -v fish &>/dev/null; then
-        exec env SHELL="$(which fish)" fish --login
-      fi
+      set -l real (path resolve $HOME)
+      if test "$PWD" = "$real"; or string match -q -- "$real/*" $PWD
+          cd (string replace -- $real $HOME $PWD)
+      end
+    '';
+
+  # See posixLogicalCwd above
+  programs.nushell.extraConfig =
+    # nu
+    ''
+      let real = ($env.HOME | path expand)
+      if $real != $env.HOME and ($env.PWD == $real or ($env.PWD | str starts-with $"($real)/")) {
+        cd ($env.PWD | str replace $real $env.HOME)
+      }
     '';
 }
