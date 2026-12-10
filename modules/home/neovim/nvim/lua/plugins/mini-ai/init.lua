@@ -4,6 +4,7 @@
 return {
   "nvim-mini/mini.ai",
   dependencies = {
+    "nvim-mini/mini.extra",
     {
       -- Only provides the `textobjects` queries consumed by mini.ai
       "nvim-treesitter/nvim-treesitter-textobjects",
@@ -18,7 +19,17 @@ return {
   config = function()
     local MiniAi = require("mini.ai")
 
-    MiniAi.setup()
+    local MiniExtra = require("mini.extra")
+
+    MiniAi.setup({
+      custom_textobjects = {
+        D = MiniExtra.gen_ai_spec.diagnostic(),
+        G = MiniExtra.gen_ai_spec.buffer(),
+        I = MiniExtra.gen_ai_spec.indent(),
+        L = MiniExtra.gen_ai_spec.line(),
+        N = MiniExtra.gen_ai_spec.number(),
+      },
+    })
 
     -- Injected languages without a `textobjects` query (like `comment`) make
     -- mini.ai raise an error instead of reporting no match
