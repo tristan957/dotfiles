@@ -13,6 +13,36 @@ return {
     local MiniExtra = require("mini.extra")
 
     MiniPick.setup({
+      mappings = {
+        send_to_quickfix = {
+          char = "<C-q>",
+          func = function()
+            local matches = MiniPick.get_picker_matches()
+            if matches == nil then
+              return
+            end
+
+            local items = #matches.marked > 0 and matches.marked or matches.all
+            MiniPick.default_choose_marked(items, { list_type = "quickfix" })
+
+            return true
+          end,
+        },
+        send_to_loclist = {
+          char = "<C-l>",
+          func = function()
+            local matches = MiniPick.get_picker_matches()
+            if matches == nil then
+              return
+            end
+
+            local items = #matches.marked > 0 and matches.marked or matches.all
+            MiniPick.default_choose_marked(items, { list_type = "location" })
+
+            return true
+          end,
+        },
+      },
       window = {
         config = function()
           local height = math.floor(0.618 * vim.o.lines)
