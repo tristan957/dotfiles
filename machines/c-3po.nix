@@ -57,7 +57,7 @@
       nix
       node
       opencode
-      pgddx
+      pg-ddx
       programs
       psql
       ptyxis

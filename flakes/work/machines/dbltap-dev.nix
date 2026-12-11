@@ -60,7 +60,7 @@
         node
         nushell
         opencode
-        pgddx
+        pg-ddx
         programs
         psql
         python
