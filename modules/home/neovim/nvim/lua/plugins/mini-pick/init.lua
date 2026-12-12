@@ -29,7 +29,7 @@ return {
           end,
         },
         send_to_loclist = {
-          char = "<C-l>",
+          char = "<M-q>",
           func = function()
             local matches = MiniPick.get_picker_matches()
             if matches == nil then
