@@ -33,7 +33,6 @@ crush
 dconf-editor
 ddcutil
 delve
-deno
 dhall
 dhall-json
 direnv
