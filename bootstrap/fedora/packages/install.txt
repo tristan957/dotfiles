@@ -50,7 +50,6 @@ erlang
 eza
 fd-find
 figlet
-fish
 flatpak-builder
 foundry
 fswatch
@@ -228,4 +227,3 @@ yarnpkg
 yt-dlp
 yq
 zig
-zoxide
