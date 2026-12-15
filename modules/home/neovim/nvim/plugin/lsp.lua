@@ -11,7 +11,6 @@ vim.lsp.enable({
   "cmake",
   "copilot",
   "cssls",
-  "denols",
   "docker_language_server",
   -- "emmylua_ls",
   "fish_lsp",
