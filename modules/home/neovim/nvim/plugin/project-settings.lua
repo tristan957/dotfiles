@@ -14,8 +14,8 @@ end
 
 local rtp = nil
 
-for pattern, path in pairs(opts.runtimepaths) do
-  if string.find(cwd, pattern, 1, true) then
+for project, path in pairs(opts.runtimepaths) do
+  if vim.fs.relpath(project, cwd) ~= nil then
     rtp = path
     break
   end
