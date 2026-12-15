@@ -27,6 +27,13 @@ end
 
 vim.opt.runtimepath:append(rtp)
 
+-- Neovim only sources filetype.lua files on the runtimepath at startup, so
+-- source the project's one by hand
+local filetype = vim.fs.joinpath(rtp, "filetype.lua")
+if vim.uv.fs_stat(filetype) ~= nil then
+  dofile(filetype)
+end
+
 vim.notify("Loaded runtimepath", vim.log.levels.INFO, {
   title = "Project Settings",
 })
