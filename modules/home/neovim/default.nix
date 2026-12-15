@@ -14,5 +14,14 @@ in {
     home.sessionVariables.EDITOR = "nvim";
 
     xdg.configFile."nvim".source = ./nvim;
+
+    # This is an artifact of lazy.nvim cache pre-compiled lua and nix store
+    # files having an mtime of 0
+    home.activation.clearNvimLuaCache =
+      lib.hm.dag.entryAfter ["writeBoundary"]
+      # bash
+      ''
+        rm -rf "$XDG_CACHE_HOME/nvim/luac"
+      '';
   };
 }
