@@ -26,10 +26,24 @@ end
 local clangd = lsp_if_root("clangd", { ".clang-format" })
 local biome = lsp_if_root("biome", { "biome.json", "biome.jsonc", ".biome.json", ".biome.jsonc" })
 
+local pgindent = require("plugins.conform.pgindent")
+
+--- C sources are formatted with pgindent in Postgres checkouts, and by clangd
+--- in projects that have a .clang-format
+---@param bufnr integer
+---@return conform.FiletypeFormatterInternal
+local function c_formatters(bufnr)
+  if pgindent.applies(bufnr) then
+    return { "pgindent" }
+  end
+
+  return clangd(bufnr)
+end
+
 ---@type table<string, conform.FiletypeFormatter>
 local formatters_by_ft = {
-  c = clangd,
-  cpp = clangd,
+  c = c_formatters,
+  cpp = c_formatters,
   go = lsp("gopls"),
   gomod = lsp("gopls"),
   gowork = lsp("gopls"),
@@ -68,6 +82,9 @@ return {
   cmd = "ConformInfo",
   ---@type conform.setupOpts
   opts = {
+    formatters = {
+      pgindent = pgindent.formatter,
+    },
     formatters_by_ft = formatters_by_ft,
     format_on_save = {
       timeout_ms = 1000,
