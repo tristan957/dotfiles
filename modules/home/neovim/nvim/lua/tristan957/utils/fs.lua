@@ -43,18 +43,4 @@ M.largely_irrelevant_paths = {
   "target",
 }
 
---- Find a directory by name relative to a base directory
----@param name string
----@param dir string?
----@return string?
----@nodiscard
-M.find_directory = function(name, dir)
-  local path = vim.fs.joinpath(dir or vim.env.PWD, name)
-  if vim.fn.isdirectory(path) == 1 then
-    return path
-  end
-
-  return nil
-end
-
 return M
