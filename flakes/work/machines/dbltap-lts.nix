@@ -44,6 +44,7 @@
         psql
         python
         readline
+        rex
         ripgrep
         rlwrap
         testcontainers
