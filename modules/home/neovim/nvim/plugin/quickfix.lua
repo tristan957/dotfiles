@@ -38,8 +38,11 @@ vim.keymap.set("n", "|l", function()
   vim.cmd.lclose()
 end, { desc = "Clear the location list" })
 
+local group = vim.api.nvim_create_augroup("quickfix", { clear = true })
+
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   desc = "Automatically open quickfix window",
+  group = group,
   pattern = "[^l]*",
   nested = true,
   command = "cwindow",
@@ -47,6 +50,7 @@ vim.api.nvim_create_autocmd("QuickFixCmdPost", {
 
 vim.api.nvim_create_autocmd("QuickFixCmdPost", {
   desc = "Automatically open loclist window",
+  group = group,
   pattern = "l*",
   nested = true,
   command = "lwindow",

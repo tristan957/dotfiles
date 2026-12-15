@@ -11,6 +11,7 @@ end
 set_theme(vim.o.background)
 
 vim.api.nvim_create_autocmd("OptionSet", {
+  group = vim.api.nvim_create_augroup("theme", { clear = true }),
   pattern = "background",
   callback = function(_)
     set_theme(vim.o.background)
