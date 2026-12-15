@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  options,
   pkgs,
   ...
 }: let
@@ -28,8 +29,11 @@ in {
   };
 
   # Rex looks up getent on its own PATH. This is the PATH the user manager
-  # gives the service, with the shim in front.
-  services.rex.environment.PATH = "${getent}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin";
+  # gives the service, with the shim in front. Only set it on machines that
+  # import the rex module, as the option does not exist otherwise.
+  services = lib.optionalAttrs (lib.hasAttrByPath ["services" "rex"] options) {
+    rex.environment.PATH = "${getent}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin";
+  };
 
   # Exec into fish as soon as possible in Cloud Desktops
   programs.zsh.initContent =
