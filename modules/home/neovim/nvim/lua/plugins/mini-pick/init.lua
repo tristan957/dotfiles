@@ -4,6 +4,9 @@
 return {
   "nvim-mini/mini.pick",
   lazy = false,
+  cond = function()
+    return vim.g.picker == "mini.pick"
+  end,
   dependencies = {
     "nvim-mini/mini.extra",
     "nvim-mini/mini.icons",

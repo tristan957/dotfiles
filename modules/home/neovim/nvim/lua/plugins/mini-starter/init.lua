@@ -8,6 +8,31 @@ return {
     local git = require("tristan957.utils.git")
     local MiniStarter = require("mini.starter")
 
+    local pickers = {
+      ["mini.pick"] = {
+        files = function()
+          require("mini.pick").builtin.files()
+        end,
+        grep = function()
+          require("mini.pick").builtin.grep_live()
+        end,
+        oldfiles = function()
+          require("mini.extra").pickers.oldfiles()
+        end,
+      },
+      ["fzf-lua"] = {
+        files = function()
+          require("fzf-lua").files()
+        end,
+        grep = function()
+          require("fzf-lua").live_grep()
+        end,
+        oldfiles = function()
+          require("fzf-lua").oldfiles()
+        end,
+      },
+    }
+
     MiniStarter.setup({
       evaluate_single = true,
       header = [[
@@ -23,7 +48,7 @@ return {
             {
               name = "Find files",
               action = function()
-                require("mini.pick").builtin.files()
+                pickers[vim.g.picker].files()
               end,
               section = "Actions",
             },
@@ -35,14 +60,14 @@ return {
             {
               name = "Grep text",
               action = function()
-                require("mini.pick").builtin.grep_live()
+                pickers[vim.g.picker].grep()
               end,
               section = "Actions",
             },
             {
               name = "Recent files",
               action = function()
-                require("mini.extra").pickers.oldfiles()
+                pickers[vim.g.picker].oldfiles()
               end,
               section = "Actions",
             },

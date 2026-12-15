@@ -8,6 +8,7 @@ return {
   ---@type lazydev.Config
   opts = {
     library = {
+      { path = "fzf-lua", words = { "FzfLua" } },
       { path = "mini.ai", words = { "MiniAi" } },
       { path = "mini.align", words = { "MiniAlign" } },
       { path = "mini.bracketed", words = { "MiniBracketed" } },

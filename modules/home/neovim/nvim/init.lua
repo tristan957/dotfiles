@@ -86,6 +86,9 @@ vim.g.markdown_fenced_languages = {
 }
 vim.g.omni_sql_no_default_maps = 1
 
+--- Fuzzy finder implementation. One of "mini.pick" or "fzf-lua".
+vim.g.picker = "mini.pick"
+
 ---@param name string
 ---@return string
 ---@nodiscard
