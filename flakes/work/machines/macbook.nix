@@ -106,6 +106,7 @@
         diffutils
         findutils
         fish-lsp
+        gawk
         glab
         gnumake
         gnupatch
