@@ -29,7 +29,6 @@ return {
         tidy = true,
         upgrade_dependency = true,
         vendor = true,
-        vulncheck = true,
       },
       semanticTokens = true,
     },
