@@ -1,5 +1,5 @@
 ---@class (exact) ProjectSettingsOpts
----@field runtimepaths { [string]: string } Mapping from cwd pattern to absolute runtimepath
+---@field runtimepaths { [string]: string } Mapping from project directory to absolute runtimepath
 
 local opts = vim.g.project_settings_opts --[[@as ProjectSettingsOpts?]]
 
