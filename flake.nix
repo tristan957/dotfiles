@@ -16,6 +16,10 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    nib = {
+      url = "github:tristan957/nib/default";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Track master until a release containing 94e4fe0 ("Don't refresh gcroots")
     # reaches nixpkgs; 3.2.0 bumps the watched profile .rc on every cache hit,
     # which makes multiple shells in one project re-evaluate on every prompt.
@@ -81,6 +85,7 @@
 
       perSystem = {
         config,
+        inputs',
         lib,
         pkgs,
         ...
@@ -145,6 +150,12 @@
               entry = lib.getExe pkgs.markdownlint-cli2;
               files = "\\.md$";
             };
+            nib = {
+              enable = true;
+              name = "nib";
+              entry = "${lib.getExe inputs'.nib.packages.default} check";
+              files = "\\.nix$";
+            };
             reuse.enable = true;
             ruff.enable = true;
             shellcheck = {
@@ -191,26 +202,29 @@
             config.treefmt.build.devShell
           ];
 
-          packages = with pkgs; [
-            bashInteractive
-            bun
-            fish
-            lua-language-server
-            luajitPackages.luacheck
-            markdownlint-cli2
-            nixd
-            (python3.withPackages (ps:
-              with ps; [
-                matplotlib
-                pyyaml
-              ]))
-            reuse
-            ruff
-            shellcheck
-            ty
-            vscode-langservers-extracted
-            zsh
-          ];
+          packages = with pkgs;
+            [
+              bashInteractive
+              bun
+              fish
+              lua-language-server
+              luajitPackages.luacheck
+              markdownlint-cli2
+              (python3.withPackages (ps:
+                with ps; [
+                  matplotlib
+                  pyyaml
+                ]))
+              reuse
+              ruff
+              shellcheck
+              ty
+              vscode-langservers-extracted
+              zsh
+            ]
+            ++ [
+              inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
+            ];
 
           # Nix's Python setup-hooks (triggered by `reuse` and
           # `python3.withPackages` above) export PYTHONPATH into this shell so

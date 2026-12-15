@@ -1,5 +1,27 @@
 {
   "nodes": {
+    "fenix": {
+      "inputs": {
+        "nixpkgs": [
+          "nib",
+          "nixpkgs"
+        ],
+        "rust-analyzer-src": "rust-analyzer-src"
+      },
+      "locked": {
+        "lastModified": 1797112326,
+        "narHash": "sha256-0ncpjIJXktcXMzmo7vffIra7C3X6xG5gl9mcfq9o7Yk=",
+        "owner": "nix-community",
+        "repo": "fenix",
+        "rev": "2d8b7ddf13dbde7c672784fb3dc9dce9f7adf9a7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "nix-community",
+        "repo": "fenix",
+        "type": "github"
+      }
+    },
     "flake-compat": {
       "flake": false,
       "locked": {
@@ -93,6 +115,28 @@
         "type": "github"
       }
     },
+    "nib": {
+      "inputs": {
+        "fenix": "fenix",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797310591,
+        "narHash": "sha256-W8FxnpKK6Fq5wNxKAfv0UH5hJHaVIFveH8iZRk1ZjA0=",
+        "owner": "tristan957",
+        "repo": "nib",
+        "rev": "2aeb19a9dbe01104ab8d3a9f92ee13297d0525dc",
+        "type": "github"
+      },
+      "original": {
+        "owner": "tristan957",
+        "ref": "default",
+        "repo": "nib",
+        "type": "github"
+      }
+    },
     "nix-direnv": {
       "inputs": {
         "flake-parts": [
@@ -142,10 +186,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797113055,
-        "narHash": "sha256-MSyyncKKqs0Cup2TVWGSByKNQfAwkW7IWaURQy4IYhE=",
+        "lastModified": 1797293330,
+        "narHash": "sha256-ZLP4mwThVJIdXEZrYMKu9fCivCXEsarAykuZjHcbFEs=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3210.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3281.tar.gz"
       },
       "original": {
         "type": "tarball",
@@ -158,11 +202,29 @@
         "flatpak": "flatpak",
         "git-hooks": "git-hooks",
         "home-manager": "home-manager",
+        "nib": "nib",
         "nix-direnv": "nix-direnv",
         "nixpkgs": "nixpkgs",
         "rex": "rex",
         "systems": "systems",
         "treefmt": "treefmt"
+      }
+    },
+    "rust-analyzer-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796950381,
+        "narHash": "sha256-BbR8+M4xH/fu1OZJQW9wHql+CHuAbvLMK/ha11Y3keE=",
+        "owner": "rust-lang",
+        "repo": "rust-analyzer",
+        "rev": "271bcc0ad9d89541511fbd9288e8a613b53bafc5",
+        "type": "github"
+      },
+      "original": {
+        "owner": "rust-lang",
+        "ref": "nightly",
+        "repo": "rust-analyzer",
+        "type": "github"
       }
     },
     "systems": {

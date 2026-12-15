@@ -90,8 +90,8 @@
 
     programs.nh.homeFlake = "${root}/flakes/work";
 
-    home.packages = (
-      with pkgs; [
+    home.packages = with pkgs;
+      [
         _1password-cli
         aerc
         alejandra
@@ -152,6 +152,8 @@
         zig
         zls
       ]
-    );
+      ++ [
+        inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
   };
 }

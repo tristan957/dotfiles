@@ -11,6 +11,7 @@
       inputs.systems.follows = "dotfiles/systems";
     };
     flake-parts.follows = "dotfiles/flake-parts";
+    nib.follows = "dotfiles/nib";
     nixpkgs.follows = "dotfiles/nixpkgs";
     # nur.follows = "dotfiles/nur";
     rex.follows = "dotfiles/rex";

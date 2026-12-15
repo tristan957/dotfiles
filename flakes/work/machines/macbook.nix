@@ -91,8 +91,8 @@
 
     programs.nh.homeFlake = "${root}/flakes/work";
 
-    home.packages = (
-      with pkgs; [
+    home.packages = with pkgs;
+      [
         _1password-cli
         alejandra
         ast-grep
@@ -155,6 +155,8 @@
         yaml-language-server
         yq
       ]
-    );
+      ++ [
+        inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
   };
 }

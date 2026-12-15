@@ -4,6 +4,7 @@
   machine = {
     config,
     homeModules,
+    inputs,
     lib,
     pkgs,
     ...
@@ -82,26 +83,30 @@
 
     programs.nh.homeFlake = "${root}";
 
-    home.packages = with pkgs; [
-      alejandra
-      ast-grep
-      bash-language-server
-      copilot-language-server
-      fish-lsp
-      flyctl
-      harper
-      lua-language-server
-      nix-auth
-      nixd
-      (lib.hiPrio rust-analyzer)
-      shfmt
-      svelte-language-server
-      tombi
-      typescript
-      vacuum-go
-      vscode-langservers-extracted
-      yaml-language-server
-      zls
-    ];
+    home.packages = with pkgs;
+      [
+        alejandra
+        ast-grep
+        bash-language-server
+        copilot-language-server
+        fish-lsp
+        flyctl
+        harper
+        lua-language-server
+        nix-auth
+        nixd
+        (lib.hiPrio rust-analyzer)
+        shfmt
+        svelte-language-server
+        tombi
+        typescript
+        vacuum-go
+        vscode-langservers-extracted
+        yaml-language-server
+        zls
+      ]
+      ++ [
+        inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
+      ];
   };
 }
