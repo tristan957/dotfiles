@@ -38,7 +38,6 @@ in {
       "meson"
       "neovim"
       "node"
-      "vim"
     ];
   };
 }

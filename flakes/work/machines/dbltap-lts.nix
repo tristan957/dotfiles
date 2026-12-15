@@ -48,7 +48,6 @@
         rlwrap
         testcontainers
         tmux
-        vim
         zoxide
         zsh
       ])

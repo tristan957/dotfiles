@@ -72,7 +72,6 @@
       testcontainers
       tmpfiles
       vercel
-      vim
       zoxide
       zsh
     ];

@@ -74,7 +74,6 @@
         testcontainers
         ty
         uv
-        vim
         zoxide
         zsh
       ])
