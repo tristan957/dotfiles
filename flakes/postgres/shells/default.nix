@@ -34,10 +34,9 @@ pkgs.mkShell {
       muon
       ninja
       (perl.withPackages
-        (ps:
-          with ps; [
-            IPCRun
-          ]))
+        (ps: [
+          ps.IPCRun
+        ]))
       pkgconf
       samurai
 
@@ -67,10 +66,9 @@ pkgs.mkShell {
 
       # Testing
       (python3.withPackages
-        (ps:
-          with ps; [
-            pytest
-          ]))
+        (ps: [
+          ps.pytest
+        ]))
     ]
     ++ lib.optionals pkgs.stdenv.hostPlatform.isLinux [
       avahi-compat

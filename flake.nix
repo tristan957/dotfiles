@@ -210,11 +210,10 @@
               lua-language-server
               luajitPackages.luacheck
               markdownlint-cli2
-              (python3.withPackages (ps:
-                with ps; [
-                  matplotlib
-                  pyyaml
-                ]))
+              (python3.withPackages (ps: [
+                ps.matplotlib
+                ps.pyyaml
+              ]))
               reuse
               ruff
               shellcheck

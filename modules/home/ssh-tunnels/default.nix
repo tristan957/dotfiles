@@ -6,7 +6,7 @@
 }: let
   inherit (lib) mkOption types;
 
-  isDarwin = pkgs.stdenv.hostPlatform.isDarwin;
+  inherit (pkgs.stdenv.hostPlatform) isDarwin;
   tunnels = lib.filterAttrs (_: tunnel: tunnel.enable) config.services.ssh-tunnels;
 
   remoteTarget = tunnel:
