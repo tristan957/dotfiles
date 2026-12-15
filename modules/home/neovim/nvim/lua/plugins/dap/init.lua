@@ -20,18 +20,18 @@ return {
       "n",
       "<Leader>db",
       "<cmd>DapToggleBreakpoint<cr>",
-      { desc = "Continue the DAP session" }
+      { desc = "Toggle a breakpoint" }
     )
     vim.keymap.set(
       "n",
       "<Leader>dd",
       "<cmd>DapDisconnect<cr>",
-      { desc = "Continue the DAP session" }
+      { desc = "Disconnect from the DAP session" }
     )
-    vim.keymap.set("n", "<Leader>dp", "<cmd>DapPause<cr>", { desc = "Continue the DAP session" })
-    vim.keymap.set("n", "<Leader>di", "<cmd>DapStepInto<cr>", { desc = "Continue the DAP session" })
-    vim.keymap.set("n", "<Leader>do", "<cmd>DapStepOut<cr>", { desc = "Continue the DAP session" })
-    vim.keymap.set("n", "<Leader>dn", "<cmd>DapStepOver<cr>", { desc = "Continue the DAP session" })
+    vim.keymap.set("n", "<Leader>dp", "<cmd>DapPause<cr>", { desc = "Pause the DAP session" })
+    vim.keymap.set("n", "<Leader>di", "<cmd>DapStepInto<cr>", { desc = "Step into" })
+    vim.keymap.set("n", "<Leader>do", "<cmd>DapStepOut<cr>", { desc = "Step out" })
+    vim.keymap.set("n", "<Leader>dn", "<cmd>DapStepOver<cr>", { desc = "Step over" })
 
     if vim.fn.has("macunix") == 1 then
       dap.configurations.c = require("plugins.dap.config.lldb")
