@@ -27,6 +27,7 @@ local clangd = lsp_if_root("clangd", { ".clang-format" })
 local biome = lsp_if_root("biome", { "biome.json", "biome.jsonc", ".biome.json", ".biome.jsonc" })
 
 local pgindent = require("plugins.conform.pgindent")
+local tf = require("tristan957.utils.terraform")
 
 --- C sources are formatted with pgindent in Postgres checkouts, and by clangd
 --- in projects that have a .clang-format
@@ -40,6 +41,14 @@ local function c_formatters(bufnr)
   return clangd(bufnr)
 end
 
+--- Determine which formatter to use for Terraform/OpenTofu files
+---@param bufnr integer
+---@return conform.FiletypeFormatterInternal
+local function terraform_formatters(bufnr)
+  local flavor = tf.flavor(vim.api.nvim_buf_get_name(bufnr))
+  return lsp(flavor == "terraform" and "terraformls" or "tofu_ls")
+end
+
 ---@type table<string, conform.FiletypeFormatter>
 local formatters_by_ft = {
   c = c_formatters,
@@ -50,8 +59,9 @@ local formatters_by_ft = {
   lua = lsp_if_root("stylua", { ".stylua.toml", "stylua.toml" }),
   nix = lsp_if_root("nib", { "nib.toml" }),
   rust = lsp_if_root("rust_analyzer", { ".rustfmt.toml", "rustfmt.toml" }),
-  terraform = lsp("terraformls"),
-  ["terraform-vars"] = lsp("terraformls"),
+  opentofu = terraform_formatters,
+  terraform = terraform_formatters,
+  ["terraform-vars"] = terraform_formatters,
   typst = lsp("tinymist"),
   zig = lsp("zls"),
 }

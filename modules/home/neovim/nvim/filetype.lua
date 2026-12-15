@@ -46,6 +46,7 @@ vim.filetype.add({
     ssh = "sshconfig",
     tf = "terraform",
     tmpl = "gotmpl",
+    tofu = "opentofu",
   },
   filename = {
     [".clang-format"] = "yaml",
