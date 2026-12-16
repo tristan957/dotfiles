@@ -35,6 +35,12 @@ in {
     rex.environment.PATH = "${getent}/bin:/usr/local/bin:/usr/local/sbin:/usr/bin:/usr/sbin";
   };
 
+  # Nix comes from the upstream installer here, so it lives in the default
+  # profile rather than on the user manager's PATH, and nh shells out to it.
+  systemd.user.services.nh-clean = lib.mkIf config.programs.nh.clean.enable {
+    Service.Environment = ["PATH=/nix/var/nix/profiles/default/bin"];
+  };
+
   # Exec into fish as soon as possible in Cloud Desktops
   programs.zsh.initContent =
     lib.mkBefore
