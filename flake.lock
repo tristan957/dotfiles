@@ -102,11 +102,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797319809,
-        "narHash": "sha256-T/W6s4fheYYbXMl5tEBDze285vLfC+EenwV7xyW8bRU=",
+        "lastModified": 1797372053,
+        "narHash": "sha256-SnH10KmTFiuQ/Tih/PLlodIQgxmX3IPPQ4m3S61WWPA=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "e2161c597c8ffcb518c28dd47bbd16db28a7cc9c",
+        "rev": "14c7e02fed7854dc7b5deb2c146e0baa529cbc77",
         "type": "github"
       },
       "original": {
@@ -123,16 +123,15 @@
         ]
       },
       "locked": {
-        "lastModified": 1797310591,
+        "lastModified": 1797363942,
         "narHash": "sha256-W8FxnpKK6Fq5wNxKAfv0UH5hJHaVIFveH8iZRk1ZjA0=",
-        "owner": "tristan957",
+        "owner": "manic-systems",
         "repo": "nib",
-        "rev": "2aeb19a9dbe01104ab8d3a9f92ee13297d0525dc",
+        "rev": "c03c6f4ca1e68c273b6992353b646f97ecccd39e",
         "type": "github"
       },
       "original": {
-        "owner": "tristan957",
-        "ref": "default",
+        "owner": "manic-systems",
         "repo": "nib",
         "type": "github"
       }
@@ -165,11 +164,11 @@
     },
     "nixpkgs": {
       "locked": {
-        "lastModified": 1797227151,
-        "narHash": "sha256-ngcVGdmNiR216ZvosPOuNyeOrzyBwdx9WIrsmA9M+b8=",
+        "lastModified": 1797256537,
+        "narHash": "sha256-QIzgOLs/p0uKpRZtU7d/7knPZcySQOLh6c7C5qun2bg=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "72a34294124e3cd4456561593ca31c92dfe2faa2",
+        "rev": "898d20eb25585b8c1943adfe41b3da52a14f4575",
         "type": "github"
       },
       "original": {
@@ -186,10 +185,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797345652,
-        "narHash": "sha256-n2DgHKRAXMZrv/9Alkr9KJEZ20bt1QMLQyi6uQYPfJE=",
+        "lastModified": 1797359075,
+        "narHash": "sha256-BsNvJMhMAejYwfNE4GYP0F8o0m8+DPlJk7xn0k0+W5M=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3308.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.0.2-snapshot.3317.tar.gz"
       },
       "original": {
         "type": "tarball",

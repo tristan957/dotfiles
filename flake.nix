@@ -17,7 +17,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nib = {
-      url = "github:tristan957/nib/default";
+      url = "github:manic-systems/nib";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Track master until a release containing 94e4fe0 ("Don't refresh gcroots")
