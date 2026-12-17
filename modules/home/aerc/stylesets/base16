@@ -36,7 +36,7 @@ dirlist_unread.bold = true
 dirlist_recent.fg = 6
 
 header.bold = true
-header.fg = 4
+header.fg = 2
 
 keyhint_default.bg = 8
 keyhint_key.bold = true
@@ -110,7 +110,7 @@ diff_del.fg = 1
 diff_meta.bold = true
 diff_whitespace.bg = 1
 header.bold = true
-header.fg = 4
+header.fg = 2
 quote_1.fg = 6
 quote_2.fg = 5
 quote_3.fg = 2
