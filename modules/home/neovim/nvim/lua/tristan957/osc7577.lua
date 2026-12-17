@@ -20,9 +20,13 @@ M.token = token
 ---@return boolean
 ---@nodiscard
 local function has_tui()
-  return vim.iter(vim.api.nvim_list_uis()):any(function(ui)
-    return ui.stdout_tty
-  end)
+  return vim.iter(vim.api.nvim_list_uis()):any(
+    ---@param ui { stdout_tty: boolean }
+    ---@return boolean
+    function(ui)
+      return ui.stdout_tty
+    end
+  )
 end
 
 --- The length every terminal has to accept, counting the sequence's start and end
