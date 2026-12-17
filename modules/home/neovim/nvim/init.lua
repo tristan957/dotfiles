@@ -129,7 +129,7 @@ require("lazy").setup("plugins", {
     "lazy-lock.json"
   ),
   rocks = {
-    enabled = true,
+    enabled = false,
   },
   ui = {
     border = vim.o.winborder,
