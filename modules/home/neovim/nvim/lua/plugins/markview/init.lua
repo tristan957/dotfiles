@@ -4,7 +4,8 @@
 ---@type LazySpec
 return {
   "OXY2DEV/markview.nvim",
-  lazy = false,
+  ft = { "markdown" },
+  cmd = { "Markview" },
   dependencies = {
     "echasnovski/mini.icons",
     "Saghen/blink.cmp",
