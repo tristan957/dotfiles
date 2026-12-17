@@ -128,6 +128,11 @@ require("lazy").setup("plugins", {
     "neovim",
     "lazy-lock.json"
   ),
+  performance = {
+    rtp = {
+      disabled_plugins = { "netrwPlugin", "rplugin", "tutor" },
+    },
+  },
   rocks = {
     enabled = false,
   },
