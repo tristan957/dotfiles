@@ -88,11 +88,32 @@ return {
         end,
         MiniStarter.sections.sessions(5, true),
       },
-      footer = "",
+      footer = function()
+        local ok, lazy = pcall(require, "lazy")
+        local startuptime = ok and lazy.stats().startuptime or 0
+        -- Lazy only records this once startup finishes, after the dashboard
+        -- is first drawn (see the LazyVimStarted refresh below)
+        if startuptime == 0 then
+          return ""
+        end
+        return string.format("Started in %.2fms", startuptime)
+      end,
       content_hooks = {
         MiniStarter.gen_hook.aligning("center", "center"),
       },
       silent = true,
+    })
+
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "LazyVimStarted",
+      desc = "Refresh the dashboard footer once the startup time is known",
+      callback = function()
+        for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+          if vim.api.nvim_buf_is_loaded(buf) and vim.bo[buf].filetype == "ministarter" then
+            MiniStarter.refresh(buf)
+          end
+        end
+      end,
     })
   end,
 }
