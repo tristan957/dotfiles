@@ -41,15 +41,12 @@ vim.keymap.set("n", "\\\\", function()
   -- the working directory for buffers with no path (dashboard, terminals, etc.)
   if path == "" or vim.uv.fs_stat(path) == nil then
     local parent = path ~= "" and vim.fs.dirname(path) or nil
-    path = parent ~= nil and vim.uv.fs_stat(parent) ~= nil and parent
-      or vim.env.PWD
-      or vim.uv.cwd()
-      or "."
+    path = parent ~= nil and vim.uv.fs_stat(parent) ~= nil and parent or vim.fn.getcwd()
   end
 
   open_yazi(path)
 end, { desc = "Open parent directory in yazi" })
 
 vim.keymap.set("n", "\\|", function()
-  open_yazi(vim.uv.cwd() or ".")
+  open_yazi(vim.fn.getcwd())
 end, { desc = "Open current working directory in yazi" })

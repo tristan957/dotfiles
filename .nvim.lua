@@ -1,6 +1,6 @@
 vim.lsp.config("lua_ls", {
   root_dir = function(bufnr, on_dir)
-    local root = vim.fs.root(bufnr, ".git") or vim.uv.cwd()
+    local root = vim.fs.root(bufnr, ".git") or vim.fn.getcwd()
     local nvim = vim.fs.joinpath(root, "modules", "home", "neovim", "nvim")
     -- Projects inside the repository, like Neovim plugins, have their own .luarc.json
     local project = vim.fs.root(bufnr, ".luarc.json")

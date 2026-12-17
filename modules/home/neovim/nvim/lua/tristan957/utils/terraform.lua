@@ -46,7 +46,7 @@ function M.flavor(path)
 
   local dir = path
   if dir == "" then
-    dir = vim.uv.cwd() or "."
+    dir = vim.fn.getcwd()
   elseif vim.fn.isdirectory(dir) == 0 then
     dir = vim.fs.dirname(dir)
   end

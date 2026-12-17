@@ -11,11 +11,7 @@ M.find = function(callback)
     return
   end
 
-  if
-    not (
-      poetry.is_workspace(vim.uv.cwd() --[[@as string]]) and vim.fn.executable("poetry") == 1
-    )
-  then
+  if not (poetry.is_workspace(vim.fn.getcwd()) and vim.fn.executable("poetry") == 1) then
     callback("python3")
     return
   end

@@ -13,7 +13,7 @@ end
 ---@return boolean
 ---@nodiscard
 M.in_repo = function()
-  return vim.fs.root(vim.uv.cwd() or "", ".git") ~= nil
+  return vim.fs.root(vim.fn.getcwd(), ".git") ~= nil
 end
 
 return M

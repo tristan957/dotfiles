@@ -7,7 +7,7 @@ if opts == nil or opts.runtimepaths == nil then
   return
 end
 
-local cwd = vim.uv.fs_realpath(vim.uv.cwd() or "")
+local cwd = vim.uv.fs_realpath(vim.fn.getcwd())
 if cwd == nil then
   return
 end

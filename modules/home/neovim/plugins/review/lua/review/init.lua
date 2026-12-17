@@ -42,7 +42,7 @@ local function root_for(buf)
     end
   end
 
-  return M.locate(buf) or git.toplevel(assert(vim.uv.cwd()))
+  return M.locate(buf) or git.toplevel(vim.fn.getcwd())
 end
 
 --- Find the worktree a file buffer belongs to and the file's path inside it
