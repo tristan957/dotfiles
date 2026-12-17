@@ -33,6 +33,42 @@ return {
       },
     }
 
+    -- Icons are added as separate content units instead of being part of the
+    -- item names so that they don't get in the way of typing a query
+    local icons = {
+      ["Find files"] = " ",
+      ["New file"] = " ",
+      ["Grep text"] = " ",
+      ["Recent files"] = " ",
+      ["Status"] = " ",
+      ["Lazy"] = " ",
+      ["Quit"] = " ",
+    }
+    local section_icons = {
+      Sessions = " ",
+    }
+
+    ---@param content table
+    local function add_icons(content)
+      local coords = MiniStarter.content_coords(content, "item")
+      -- Go backwards to avoid conflicts when inserting units
+      for i = #coords, 1, -1 do
+        local line, unit = coords[i].line, coords[i].unit
+        local item = content[line][unit].item
+        local icon = icons[item.name] or section_icons[item.section] or " "
+
+        table.insert(content[line], unit, {
+          string = icon .. " ",
+          type = "item_bullet",
+          hl = "MiniStarterItemIcon",
+          _item = item,
+          _place_cursor = false,
+        })
+      end
+
+      return content
+    end
+
     MiniStarter.setup({
       evaluate_single = true,
       header = [[
@@ -99,6 +135,8 @@ return {
         return string.format("Started in %.2fms", startuptime)
       end,
       content_hooks = {
+        MiniStarter.gen_hook.adding_bullet("░ "),
+        add_icons,
         MiniStarter.gen_hook.aligning("center", "center"),
       },
       silent = true,
