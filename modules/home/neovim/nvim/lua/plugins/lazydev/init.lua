@@ -7,6 +7,9 @@ return {
   ft = "lua",
   ---@type lazydev.Config
   opts = {
+    integrations = {
+      lspconfig = false,
+    },
     library = {
       { path = "fzf-lua", words = { "FzfLua" } },
       { path = "mini.ai", words = { "MiniAi" } },
