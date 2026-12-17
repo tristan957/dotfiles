@@ -153,4 +153,10 @@ vim.cmd.packadd("nvim.difftool")
 vim.cmd.packadd("nvim.tohtml")
 vim.cmd.packadd("nvim.undotree")
 
+-- lazy.nvim resets 'packpath', so add back the site directory
+vim.opt.packpath:append(vim.fs.joinpath(vim.fn.stdpath("data") --[[@as string]], "site"))
+vim.cmd.packadd("review")
+
+vim.keymap.set("c", "<C-r><C-b>", "<Plug>(review-insert-base)", { desc = "Insert the review base" })
+
 require("tristan957")

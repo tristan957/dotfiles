@@ -1,0 +1,100 @@
+*review.txt*  Review commits in a real worktree
+
+==============================================================================
+CONTENTS                                                     *review-contents*
+
+  1. Introduction ............................................ |review-intro|
+  2. Commands ............................................. |review-commands|
+  3. Mappings ............................................. |review-mappings|
+  4. Events ................................................. |review-events|
+  5. mini.diff ........................................... |review-minidiff|
+
+==============================================================================
+1. INTRODUCTION                                                 *review-intro*
+
+review checks out the commit, or range of commits, under the cursor in a git
+buffer, such as the one |:Git| log opens, and compares the worktree against
+the commit before them. Because the files under review are real files,
+language servers and the rest of the editor work as usual.
+
+While a review is active, mini.diff shows hunks against the review base, and
+the quickfix list holds the files the review changes.
+
+Reviews are kept in memory per worktree and do not survive a restart.
+
+==============================================================================
+2. COMMANDS                                                  *review-commands*
+
+                                                                     *:Review*
+:[range]Review          Review the commit under the cursor in a git buffer.
+                        In a Fugitive commit buffer, review the buffer's
+                        commit. With a [range], review every commit in it;
+                        the newest commit is checked out and the parent of
+                        the oldest one is the base. A root commit is compared
+                        against the empty tree.
+
+                        The worktree is detached at the reviewed commit, so
+                        tracked files must not have uncommitted changes.
+
+                                                                    *:Review!*
+:Review!                Toggle the review of the current worktree. When a
+                        review is active, end it and switch back to what was
+                        checked out before. Otherwise, resume the last review.
+
+==============================================================================
+3. MAPPINGS                                                  *review-mappings*
+
+                                                 *<Plug>(review-insert-base)*
+<Plug>(review-insert-base)
+                        Command-line mapping that inserts the abbreviated
+                        base of the active review. For example: >lua
+
+                          vim.keymap.set("c", "<C-r><C-b>", "<Plug>(review-insert-base)")
+<
+                        Then `:Gvdiffsplit <C-r><C-b>` opens a diff against
+                        the review base.
+
+==============================================================================
+4. EVENTS                                                      *review-events*
+
+review fires |User| autocommands. The `data` field of the event holds:
+
+  root  Root of the worktree
+  head  Commit under review
+  base  Commit (or tree) the review compares against
+
+                                                           *ReviewStart*
+ReviewStart             After a review is checked out by |:Review| or
+                        resumed by |:Review!|. Also fires when reviewing
+                        another commit while a review is active.
+
+                                                             *ReviewEnd*
+ReviewEnd               After |:Review!| ends a review and switches back.
+
+Example: >lua
+
+  vim.api.nvim_create_autocmd("User", {
+    pattern = "ReviewStart",
+    callback = function(event)
+      vim.notify("Reviewing " .. event.data.head)
+    end,
+  })
+<
+==============================================================================
+5. MINI.DIFF                                                 *review-minidiff*
+
+`require("review.minidiff").source()` returns a mini.diff source that uses
+the file at the review base as reference text. When the buffer's worktree has
+no active review, it fails to attach, so mini.diff tries the next source: >lua
+
+  require("mini.diff").setup({
+    source = {
+      require("review.minidiff").source(),
+      require("mini.diff").gen_source.git(),
+    },
+  })
+<
+Applying hunks (mini.diff's `gh` by default) is disabled in buffers compared
+against a review base, and shows a warning instead.
+
+ vim:tw=78:ts=8:noet:ft=help:norl:

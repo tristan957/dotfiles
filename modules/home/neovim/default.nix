@@ -15,6 +15,8 @@ in {
 
     xdg.configFile."nvim".source = ./nvim;
 
+    xdg.dataFile."nvim/site/pack/dotfiles/opt/review".source = pkgs.callPackage ./plugins/review/package.nix {};
+
     # This is an artifact of lazy.nvim cache pre-compiled lua and nix store
     # files having an mtime of 0
     home.activation.clearNvimLuaCache =

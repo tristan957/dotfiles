@@ -194,6 +194,8 @@
           ./modules/home/nix/conf.d/numtide.conf
         ];
 
+        checks.neovim = pkgs.callPackage ./modules/home/neovim/checks.nix {};
+
         devShells.default = pkgs.mkShellNoCC {
           inputsFrom = [
             config.pre-commit.devShell
@@ -222,6 +224,13 @@
             ++ [
               inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
             ];
+
+          # Dependencies of the review Neovim plugin's tests, also used by its
+          # .luarc.json for completion
+          env = {
+            REVIEW_TEST_FUGITIVE = pkgs.vimPlugins.vim-fugitive;
+            REVIEW_TEST_MINI = pkgs.vimPlugins.mini-nvim;
+          };
 
           # Nix's Python setup-hooks (triggered by `reuse` and
           # `python3.withPackages` above) export PYTHONPATH into this shell so

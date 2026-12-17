@@ -10,6 +10,8 @@ ignore = {
 
 read_globals = {
   "chcompdb",
+  "MiniDiff",
+  "MiniTest",
   "rex",
   "vim",
 }
