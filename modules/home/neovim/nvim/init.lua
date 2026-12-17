@@ -142,6 +142,8 @@ require("lazy").setup("plugins", {
   },
 })
 
+vim.cmd.colorscheme("onedark_auto")
+
 vim.api.nvim_create_autocmd("FileType", {
   desc = "User: fix backdrop for lazy window",
   pattern = "lazy_backdrop",
