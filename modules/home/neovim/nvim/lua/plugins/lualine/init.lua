@@ -4,7 +4,7 @@
 ---@type LazySpec
 return {
   "nvim-lualine/lualine.nvim",
-  event = "UIEnter",
+  event = "VimEnter",
   opts = {
     options = {
       globalstatus = true,
