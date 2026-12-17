@@ -79,7 +79,7 @@ T["uses an empty reference for added files"] = function()
   review(history.c2)
   local buf = open("b.txt")
 
-  eq(data(buf, "review"), { ref_text = "\n", source = "review" })
+  eq(data(buf, "review"), { ref_text = "", source = "review" })
 end
 
 T["compares a renamed file against its old path"] = function()
@@ -123,7 +123,7 @@ T["falls back to the git index after the review ends"] = function()
   helpers.git(history.dir, "switch", "--quiet", "--detach", history.c3)
   review(history.c2)
   local buf = open("b.txt")
-  eq(data(buf, "review"), { ref_text = "\n", source = "review" })
+  eq(data(buf, "review"), { ref_text = "", source = "review" })
 
   child.cmd("Review!")
   eq(data(buf, "git"), { ref_text = "bee\nbuzz\n", source = "git" })
