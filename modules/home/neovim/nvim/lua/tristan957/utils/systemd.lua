@@ -49,7 +49,9 @@ M.run_command_line = function(cmd, options)
     table.insert(wrapper, "--pty")
   end
 
-  return vim.iter({ wrapper, "--", unpack(cmd) }):flatten():totable()
+  table.insert(wrapper, "--")
+
+  return vim.list_extend(wrapper, cmd)
 end
 
 return M
