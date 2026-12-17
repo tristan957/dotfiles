@@ -3,7 +3,10 @@
 ---@type LazySpec
 return {
   "tpope/vim-fugitive",
-  cmd = { "Git" },
+  lazy = false,
+  cond = function()
+    return require("tristan957.utils.git").in_repo()
+  end,
   config = function()
     vim.api.nvim_create_autocmd("User", {
       pattern = "FugitiveCommit",
