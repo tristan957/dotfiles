@@ -76,7 +76,7 @@ return {
           if git.in_repo() then
             table.insert(items, {
               name = "Status",
-              action = "Git",
+              action = "Git ++curwin",
               section = "Actions",
             })
           end
