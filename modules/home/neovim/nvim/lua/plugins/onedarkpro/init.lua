@@ -36,6 +36,8 @@ return {
       mailQuoted4 = { fg = "${yellow}" },
       mailQuoted5 = { fg = "${blue}" },
       mailQuoted6 = { fg = "${orange}" },
+      TabLine = { fg = "${fg}", bg = "${fg_gutter}", bold = true },
+      TabLineSel = { fg = "${bg}", bg = "${purple}", bold = true },
       MiniStatuslineDevinfo = { fg = "${fg}", bg = "${fg_gutter}" },
       MiniStatuslineFilename = { fg = "${fg}", bg = "${bg_statusline}" },
       MiniStatuslineModeNormal = { fg = "${bg}", bg = "${green}", bold = true },

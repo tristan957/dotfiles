@@ -70,6 +70,7 @@ vim.opt.splitright = true
 vim.opt.splitbelow = true
 vim.opt.swapfile = false
 vim.opt.tabclose = "uselast"
+vim.opt.tabline = "%!v:lua.require('tristan957.tabline').render()"
 vim.opt.tabstop = 4
 vim.opt.undofile = true
 vim.opt.updatetime = 250
