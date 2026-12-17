@@ -15,6 +15,7 @@
   "mini.diff": { "branch": "main", "commit": "92385df93f81a0934e50c03615865041bc074b28" },
   "mini.extra": { "branch": "main", "commit": "4384356a18a230de6f4c930a8fc720085c3fa0df" },
   "mini.icons": { "branch": "main", "commit": "5d58117d176c133f4cb5585ec8cb3450881c89a0" },
+  "mini.indentscope": { "branch": "main", "commit": "9cc15a46d5082ee75b921b6be8c1f7784da7eea9" },
   "mini.input": { "branch": "main", "commit": "c7088fc64948f9c7d0dcd7075e12ab6f3fc62671" },
   "mini.misc": { "branch": "main", "commit": "f2690f2d2b0f3dceaa4ead03695bbb8d00306f2a" },
   "mini.move": { "branch": "main", "commit": "640f7e3524e4d749d4dcaf1b462d974c3d38bd73" },

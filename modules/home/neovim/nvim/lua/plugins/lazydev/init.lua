@@ -18,6 +18,7 @@ return {
       { path = "mini.diff", words = { "MiniDiff" } },
       { path = "mini.extra", words = { "MiniExtra" } },
       { path = "mini.icons", words = { "MiniIcons" } },
+      { path = "mini.indentscope", words = { "MiniIndentscope" } },
       { path = "mini.input", words = { "MiniInput" } },
       { path = "mini.misc", words = { "MiniMisc" } },
       { path = "mini.move", words = { "MiniMove" } },
