@@ -74,6 +74,7 @@
         testcontainers
         ty
         uv
+        yazi
         zoxide
         zsh
       ])

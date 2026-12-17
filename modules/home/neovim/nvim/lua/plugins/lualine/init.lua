@@ -62,7 +62,6 @@ return {
       "fugitive",
       "lazy",
       "man",
-      "oil",
       "quickfix",
     },
   },

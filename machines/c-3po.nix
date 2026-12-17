@@ -72,6 +72,7 @@
       testcontainers
       tmpfiles
       vercel
+      yazi
       zoxide
       zsh
     ];

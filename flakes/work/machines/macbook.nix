@@ -76,6 +76,7 @@
         ty
         uv
         vercel
+        yazi
         zoxide
         zsh
       ])
