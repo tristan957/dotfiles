@@ -21,6 +21,7 @@
   "mini.notify": { "branch": "main", "commit": "95531373d13c8b6d3a8e16ac7ce87d0a07e2f03f" },
   "mini.pick": { "branch": "main", "commit": "da1e0a2ffc88e25a69261624668f11b48268146b" },
   "mini.sessions": { "branch": "main", "commit": "eb8f08cef4c64acb8a82ebecd3b51e0b8e54b692" },
+  "mini.splitjoin": { "branch": "main", "commit": "f40a3f239ced93213d7dd5ef9a4aee6f5df7f83d" },
   "mini.starter": { "branch": "main", "commit": "6bf56c3c2f964917fbdd208bd5ef9fac1a2a644f" },
   "mini.statuscolumn": { "branch": "main", "commit": "f071575b69002f59a4a58d10c1ece85dff8c2c5f" },
   "mini.statusline": { "branch": "main", "commit": "5b71f198cf3a2039d1786362274316841379b665" },

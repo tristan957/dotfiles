@@ -24,6 +24,7 @@ return {
       { path = "mini.notify", words = { "MiniNotify" } },
       { path = "mini.pick", words = { "MiniPick" } },
       { path = "mini.sessions", words = { "MiniSessions" } },
+      { path = "mini.splitjoin", words = { "MiniSplitjoin" } },
       { path = "mini.starter", words = { "MiniStarter" } },
       { path = "mini.surround", words = { "MiniSurround" } },
       { path = "mini.trailspace", words = { "MiniTrailspace" } },
