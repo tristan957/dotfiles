@@ -35,6 +35,7 @@
             dark) export DELTA_FEATURES=dark ;;
           esac'
         '';
+        meta.mainProgram = "delta";
       };
     };
   };
