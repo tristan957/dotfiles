@@ -16,6 +16,7 @@
     # nur.follows = "dotfiles/nur";
     rex.follows = "dotfiles/rex";
     systems.follows = "dotfiles/systems";
+    tangled.follows = "dotfiles/tangled";
   };
 
   outputs = inputs @ {

@@ -72,6 +72,7 @@
         ruff
         rustup
         skills
+        tangled
         testcontainers
         ty
         uv

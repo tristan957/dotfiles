@@ -69,6 +69,7 @@
       rlwrap
       rustup
       skills
+      tangled
       testcontainers
       tmpfiles
       vercel

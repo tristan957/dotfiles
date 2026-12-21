@@ -41,6 +41,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     systems.url = "github:nix-systems/default";
+    tangled = {
+      url = "git+https://tangled.org/tangled.org/core?ref=refs/tags/cli-v0.1.0";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        nixpkgs-go.follows = "nixpkgs";
+        nixpkgs-pds.follows = "nixpkgs";
+        nixpkgs-pg14.follows = "nixpkgs";
+      };
+    };
     treefmt = {
       url = "github:numtide/treefmt-nix";
       inputs.nixpkgs.follows = "nixpkgs";
