@@ -9,4 +9,6 @@
 
     share = "disabled";
   };
+
+  xdg.configFile."opencode/plugins/midway/tui.tsx".source = ./midway/tui.tsx;
 }
