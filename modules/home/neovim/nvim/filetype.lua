@@ -1,7 +1,7 @@
 vim.filetype.add({
   extension = {
     gotmpl = "gotmpl",
-    h = function(path)
+    h = function(path, bufnr)
       -- Try to be a little intelligent when determining if a .h file is C++ or C
 
       -- If a .cc or .cpp file with the same basename exists next to this
@@ -14,30 +14,30 @@ vim.filetype.add({
         return "cpp"
       end
 
-      -- If the header file contains C++ specific keywords, assume it is
-      -- C++
-      if
-        vim.fn.search(
-          string.format(
-            [[\C\%%(%s\)]],
-            table.concat({
-              [[^#include <[^>.]\+>$]],
-              [[\<constexpr\>]],
-              [[\<consteval\>]],
-              [[\<extern "C"\>]],
-              "^class\\> [A-Z]",
-              [[^\s*using\>]],
-              [[\<template\>\s*<]],
-              [[\<std::]],
-            }, "\\|")
-          ),
-          "nw"
-        ) ~= 0
-      then
-        return "cpp"
+      if bufnr == nil or not vim.api.nvim_buf_is_loaded(bufnr) then
+        return "c"
       end
 
-      return "c"
+      -- If the header file contains C++ specific keywords, assume it is
+      -- C++
+      local pattern = string.format(
+        [[\C\%%(%s\)]],
+        table.concat({
+          [[^#include <[^>.]\+>$]],
+          [[\<constexpr\>]],
+          [[\<consteval\>]],
+          [[\<extern "C"\>]],
+          "^class\\> [A-Z]",
+          [[^\s*using\>]],
+          [[\<template\>\s*<]],
+          [[\<std::]],
+        }, "\\|")
+      )
+      local found = vim.api.nvim_buf_call(bufnr, function()
+        return vim.fn.search(pattern, "nw")
+      end)
+
+      return found ~= 0 and "cpp" or "c"
     end,
     k = "kcl",
     out = "output",
