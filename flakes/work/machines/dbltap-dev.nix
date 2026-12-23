@@ -116,6 +116,7 @@
         gopls
         gum
         harper
+        jdt-language-server
         lazygit
         lldb
         llvmPackages_23.clang-tools

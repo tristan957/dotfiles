@@ -118,6 +118,7 @@
         gopls
         gum
         harper
+        jdt-language-server
         lazygit
         lldb
         lua-language-server

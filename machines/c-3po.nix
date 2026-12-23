@@ -93,6 +93,7 @@
         fish-lsp
         flyctl
         harper
+        jdt-language-server
         lua-language-server
         nix-auth
         nixd
