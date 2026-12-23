@@ -6,4 +6,4 @@ vim.api.nvim_create_autocmd("TextYankPost", {
   end,
 })
 
-vim.keymap.set("n", "yY", "<CMD>%yank", { desc = "Yank the whole file" })
+vim.keymap.set("n", "yY", "<Cmd>%yank<CR>", { desc = "Yank the whole file" })
