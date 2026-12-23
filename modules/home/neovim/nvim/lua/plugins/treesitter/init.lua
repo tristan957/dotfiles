@@ -124,6 +124,7 @@ return {
         "perl",
         "pkl",
         "po",
+        "pod",
         "powershell",
         "printf",
         "prisma",
