@@ -263,11 +263,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797895189,
-        "narHash": "sha256-2V/4Rjnoj03zHPd8u4Y1iREXmCli9cF/SktcbP6Ge4I=",
+        "lastModified": 1797947730,
+        "narHash": "sha256-k43TF/UcOVGea9bDjoanhevvhwjc2xe+JACCdN8cMys=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "85679df5b9599b65f9585b2cd0a763839bc3b5e5",
+        "rev": "2bceff1495c3d01fd16f646361c7916b4c1a577c",
         "type": "github"
       },
       "original": {
@@ -369,11 +369,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797852180,
-        "narHash": "sha256-7iDUDRhag93fgdFRe6RiPYwY3FqmMnZWNObzUSI2OrI=",
+        "lastModified": 1798019963,
+        "narHash": "sha256-UHbblqZYRVKjMI+ZXCaznFWn+6w0WcLipYdhZ8DdVag=",
         "owner": "manic-systems",
         "repo": "nib",
-        "rev": "6231a43870d85e195bc39f86e10db963145a26d6",
+        "rev": "81ddea653dffb2c2c187206ba8b16512e58865e0",
         "type": "github"
       },
       "original": {
@@ -398,11 +398,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797820687,
-        "narHash": "sha256-Nddml0vVykq6H4z0ua+MYi2IRdYDoFP0tta/Fnp83cI=",
+        "lastModified": 1797950328,
+        "narHash": "sha256-v3dpLxfRWaHuMkyzOgldX8irV3/h6jWYyTynZihqraU=",
         "owner": "nix-community",
         "repo": "nix-direnv",
-        "rev": "e6631be76b0166d36c605cc038b5ef0e4dfb7427",
+        "rev": "f0e756b87bdeaad70929ff944352f633c539c21a",
         "type": "github"
       },
       "original": {
@@ -435,10 +435,10 @@
         ]
       },
       "locked": {
-        "lastModified": 1797892979,
-        "narHash": "sha256-PaUkZLHRQK+VPPhXQ/jCrEgKmhPNLPRemzftHE2zm7U=",
+        "lastModified": 1798039159,
+        "narHash": "sha256-6TR0Wzwrc40l3UAM9En8aKL89E9twS7SdMK97RN9C7o=",
         "type": "tarball",
-        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3642.tar.gz"
+        "url": "https://pkgs.superlogical.com/rex/nix/snapshot/1.1.0-snapshot.3749.tar.gz"
       },
       "original": {
         "type": "tarball",
