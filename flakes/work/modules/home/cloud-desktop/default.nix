@@ -46,7 +46,7 @@ in {
     lib.mkBefore
     # zsh
     ''
-      if command -v fish &>/dev/null; then
+      if [[ -z $ZSH_EXECUTION_STRING ]] && command -v fish &>/dev/null; then
         exec env SHELL="$(which fish)" fish --login
       fi
     '';
