@@ -120,11 +120,30 @@ end
 
 --- Check whether tracked files in the worktree have uncommitted changes
 ---
+--- Submodule checkouts are ignored, because switching revisions leaves them as they are. Staged
+--- submodule changes still count.
+---
 ---@param root string
 ---@return boolean
 ---@nodiscard
 M.is_dirty = function(root)
-  return output(root, { "status", "--porcelain", "--untracked-files=no" }) ~= ""
+  return output(
+    root,
+    { "status", "--porcelain", "--untracked-files=no", "--ignore-submodules=all" }
+  ) ~= "" or run(root, { "diff", "--cached", "--quiet", "--ignore-submodules=none" }).code ~= 0
+end
+
+--- Check whether any submodule checkout differs from what is committed. Only meaningful when the
+--- worktree is not otherwise dirty.
+---
+---@param root string
+---@return boolean
+---@nodiscard
+M.submodules_differ = function(root)
+  return output(
+    root,
+    { "status", "--porcelain", "--untracked-files=no", "--ignore-submodules=untracked" }
+  ) ~= ""
 end
 
 --- Get what is currently checked out

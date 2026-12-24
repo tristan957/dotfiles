@@ -158,6 +158,10 @@ local function switch(root, target, review, active)
     review.active = active
     state.set(root, review)
     vim.cmd.checktime()
+
+    if git.submodules_differ(root) then
+      notify("submodules are not updated and may not match this checkout", vim.log.levels.WARN)
+    end
   end
 
   for _, item in ipairs(buffers) do

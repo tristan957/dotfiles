@@ -257,6 +257,63 @@ T["does not fire events when refusing to start"] = function()
   eq(child.lua_get("_G.events"), 0)
 end
 
+--- Commit a submodule `lib`, then move it forward in a second commit
+---
+---@return string added Commit that adds the submodule
+---@return string moved Commit that moves the submodule pointer
+local function submodule_history()
+  local lib = helpers.repo()
+  helpers.commit(lib, { ["lib.txt"] = "one\n" }, "Add lib")
+
+  helpers.git(
+    history.dir,
+    "-c",
+    "protocol.file.allow=always",
+    "submodule",
+    "--quiet",
+    "add",
+    lib,
+    "lib"
+  )
+  local added = helpers.commit(history.dir, {}, "Add submodule")
+
+  local checkout = vim.fs.joinpath(history.dir, "lib")
+  helpers.git(checkout, "config", "user.name", "Review Test")
+  helpers.git(checkout, "config", "user.email", "review@example.com")
+  helpers.git(checkout, "config", "commit.gpgSign", "false")
+  helpers.commit(checkout, { ["lib.txt"] = "two\n" }, "Change lib")
+  local moved = helpers.commit(history.dir, {}, "Move submodule")
+
+  lines = helpers.log_buffer(child, history.dir)
+
+  return added, moved
+end
+
+T["switches back across a submodule pointer change"] = function()
+  local added, moved = submodule_history()
+
+  review(added)
+  eq(head(), added)
+
+  child.cmd("Review!")
+  eq(head(), moved)
+  eq(helpers.branch(history.dir), "main")
+  eq(child.cmd_capture("messages"):find("submodules are not updated", 1, true) ~= nil, true)
+end
+
+T["refuses to switch with a staged submodule change"] = function()
+  local added, moved = submodule_history()
+  local checkout = vim.fs.joinpath(history.dir, "lib")
+  helpers.git(checkout, "checkout", "--quiet", "HEAD^")
+  helpers.git(history.dir, "add", "lib")
+
+  expect.error(function()
+    review(added)
+  end, "uncommitted changes")
+
+  eq(head(), moved)
+end
+
 T["inserts the review base on the command line"] = function()
   child.lua([[vim.keymap.set("c", "<C-r><C-b>", "<Plug>(review-insert-base)")]])
 

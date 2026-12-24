@@ -36,6 +36,10 @@ Reviews are kept in memory per worktree and do not survive a restart.
                         The worktree is detached at the reviewed commit, so
                         tracked files must not have uncommitted changes.
 
+                        Submodules are not updated. Their checkouts may not
+                        match the reviewed commit, and a warning is shown when
+                        they differ.
+
                                                                     *:Review!*
 :Review!                Toggle the review of the current worktree. When a
                         review is active, end it and switch back to what was
