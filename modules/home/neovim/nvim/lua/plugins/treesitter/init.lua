@@ -6,6 +6,7 @@
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    lazy = false,
     cond = require("tristan957.treesitter").is_cli_available(),
     build = ":TSUpdate",
     dependencies = {
@@ -201,7 +202,7 @@ return {
     dependencies = {
       "nvim-treesitter/nvim-treesitter",
     },
-    event = { "BufNewFile", "BufReadPre" },
+    lazy = false,
     ---@type TSContext.UserConfig
     opts = {
       separator = "─",
