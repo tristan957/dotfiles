@@ -131,6 +131,17 @@ require("lazy").setup("plugins", {
   ),
   performance = {
     rtp = {
+      -- lazy.nvim resets 'runtimepath', so add custom plugins here
+      paths = {
+        vim.fs.joinpath(
+          vim.fn.stdpath("data") --[[@as string]],
+          "site",
+          "pack",
+          "dotfiles",
+          "opt",
+          "review"
+        ),
+      },
       disabled_plugins = { "netrwPlugin", "rplugin", "tutor" },
     },
   },
@@ -160,10 +171,6 @@ vim.cmd.packadd("cfilter")
 vim.cmd.packadd("nvim.difftool")
 vim.cmd.packadd("nvim.tohtml")
 vim.cmd.packadd("nvim.undotree")
-
--- lazy.nvim resets 'packpath', so add back the site directory
-vim.opt.packpath:append(vim.fs.joinpath(vim.fn.stdpath("data") --[[@as string]], "site"))
-vim.cmd.packadd("review")
 
 vim.keymap.set("c", "<C-r><C-b>", "<Plug>(review-insert-base)", { desc = "Insert the review base" })
 

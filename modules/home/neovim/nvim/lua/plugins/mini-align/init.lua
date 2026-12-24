@@ -3,6 +3,6 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.align",
-  event = { "BufNewFile", "BufReadPre" },
+  lazy = false,
   opts = {},
 }

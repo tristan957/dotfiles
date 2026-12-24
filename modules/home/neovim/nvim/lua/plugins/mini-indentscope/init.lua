@@ -3,7 +3,7 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.indentscope",
-  event = { "BufNewFile", "BufReadPre" },
+  lazy = false,
   opts = function()
     return {
       draw = {

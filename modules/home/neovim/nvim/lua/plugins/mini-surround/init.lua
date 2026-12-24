@@ -3,6 +3,6 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.surround",
-  event = { "BufNewFile", "BufReadPre" },
+  lazy = false,
   opts = {},
 }

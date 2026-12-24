@@ -3,6 +3,7 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.ai",
+  lazy = false,
   dependencies = {
     "nvim-mini/mini.extra",
     {
@@ -15,7 +16,6 @@ return {
       },
     },
   },
-  event = { "BufNewFile", "BufReadPre" },
   config = function()
     local MiniAi = require("mini.ai")
 

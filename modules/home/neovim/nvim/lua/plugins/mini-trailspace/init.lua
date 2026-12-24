@@ -3,7 +3,7 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.trailspace",
-  event = "BufReadPost",
+  lazy = false,
   config = function()
     local MiniTrailspace = require("mini.trailspace")
 

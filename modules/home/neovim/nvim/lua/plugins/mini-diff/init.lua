@@ -3,7 +3,7 @@
 ---@type LazySpec
 return {
   "nvim-mini/mini.diff",
-  event = { "BufReadPre", "BufNewFile" },
+  lazy = false,
   opts = function()
     local diff = require("mini.diff")
 
