@@ -63,7 +63,6 @@
           commitListFormat = "modern";
           coverFromDescription = "auto";
           coverLetter = "auto";
-          notes = true;
           numbered = "auto";
           outputDirectory = "outgoing";
           signOff = true;
@@ -77,7 +76,7 @@
         };
         notes = {
           displayRef = "refs/notes/*";
-          rewriteMode = "concatenate";
+          rewriteRef = "refs/notes/*";
         };
         protocol.file.allow = "always";
         pull.rebase = true;
@@ -86,7 +85,6 @@
           autoStash = true;
           updateRefs = true;
         };
-        remote.origin.fetch = "+refs/notes/*:refs/notes/*";
         rerere = {
           autoUpdate = true;
           enabled = true;
