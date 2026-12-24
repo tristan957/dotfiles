@@ -9,29 +9,20 @@ return {
   },
   lazy = true,
   cmd = { "DapNew", "DapToggleRepl" },
+  keys = {
+    { "<C-w>b", "<cmd>DapToggleRepl<cr>", desc = "Toggle the DAP REPL" },
+    { "<Leader>dc", "<cmd>DapContinue<cr>", desc = "Continue the DAP session" },
+    { "<Leader>db", "<cmd>DapToggleBreakpoint<cr>", desc = "Toggle a breakpoint" },
+    { "<Leader>dd", "<cmd>DapDisconnect<cr>", desc = "Disconnect from the DAP session" },
+    { "<Leader>dp", "<cmd>DapPause<cr>", desc = "Pause the DAP session" },
+    { "<Leader>di", "<cmd>DapStepInto<cr>", desc = "Step into" },
+    { "<Leader>do", "<cmd>DapStepOut<cr>", desc = "Step out" },
+    { "<Leader>dn", "<cmd>DapStepOver<cr>", desc = "Step over" },
+  },
   config = function()
     local dap = require("dap")
 
     dap.set_log_level("INFO")
-
-    vim.keymap.set("n", "<C-w>b", "<cmd>DapToggleRepl<cr>", { desc = "Toggle the DAP REPL" })
-    vim.keymap.set("n", "<Leader>dc", "<cmd>DapContinue<cr>", { desc = "Continue the DAP session" })
-    vim.keymap.set(
-      "n",
-      "<Leader>db",
-      "<cmd>DapToggleBreakpoint<cr>",
-      { desc = "Toggle a breakpoint" }
-    )
-    vim.keymap.set(
-      "n",
-      "<Leader>dd",
-      "<cmd>DapDisconnect<cr>",
-      { desc = "Disconnect from the DAP session" }
-    )
-    vim.keymap.set("n", "<Leader>dp", "<cmd>DapPause<cr>", { desc = "Pause the DAP session" })
-    vim.keymap.set("n", "<Leader>di", "<cmd>DapStepInto<cr>", { desc = "Step into" })
-    vim.keymap.set("n", "<Leader>do", "<cmd>DapStepOut<cr>", { desc = "Step out" })
-    vim.keymap.set("n", "<Leader>dn", "<cmd>DapStepOver<cr>", { desc = "Step over" })
 
     if vim.fn.has("macunix") == 1 then
       dap.configurations.c = require("plugins.dap.config.lldb")
