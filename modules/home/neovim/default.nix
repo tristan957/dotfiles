@@ -23,7 +23,7 @@ in {
       lib.hm.dag.entryAfter ["writeBoundary"]
       # bash
       ''
-        run rm -rf "$XDG_CACHE_HOME/nvim/luac"
+        run rm -f "$XDG_CACHE_HOME"/nvim/luac/*
       '';
   };
 }
