@@ -17,7 +17,7 @@ return {
           local register = vim.v.register
 
           vim.fn.setreg(register, hash)
-          vim.notify(string.format('Yanked commit hash into register "%s: %s', register, hash))
+          vim.notify(string.format('Yanked commit hash into register "%s": %s', register, hash))
         end, { buffer = args.buf, desc = "Yank the current commit's hash" })
       end,
     })
