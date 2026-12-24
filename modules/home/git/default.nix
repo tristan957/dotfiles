@@ -58,7 +58,6 @@
         fetch = {
           all = true;
           prune = true;
-          prunetags = true;
         };
         format = {
           commitListFormat = "modern";
