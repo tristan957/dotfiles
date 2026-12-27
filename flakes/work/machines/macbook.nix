@@ -123,7 +123,7 @@
         lua-language-server
         miller
         moreutils
-        # muon
+        muon
         ninja
         nix-auth
         opentofu
@@ -132,7 +132,7 @@
         pyrefly
         reuse
         (lib.hiPrio rust-analyzer)
-        # samurai
+        samurai
         scdoc
         sequin
         sequoia-sq
