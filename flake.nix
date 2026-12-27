@@ -187,7 +187,16 @@
           ./modules/home/nix/conf.d/numtide.conf
         ];
 
-        checks.neovim = pkgs.callPackage ./modules/home/neovim/checks.nix {};
+        checks =
+          {
+            neovim = pkgs.callPackage ./modules/home/neovim/checks.nix {};
+          }
+          # Only evaluate the configurations, as building them is expensive
+          // lib.mapAttrs' (name: home:
+            lib.nameValuePair "home-${lib.strings.sanitizeDerivationName name}" (
+              pkgs.writeText "home-eval" (builtins.unsafeDiscardStringContext home.activationPackage.drvPath)
+            ))
+          inputs.self.homeConfigurations;
 
         devShells.default = pkgs.mkShellNoCC {
           inputsFrom = [
