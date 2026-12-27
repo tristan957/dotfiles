@@ -21,7 +21,6 @@ mkdir -p "$HOME/.opt"
 dir=$(dirname "${BASH_SOURCE[0]}")
 . "$dir/shared/asciinema.sh"
 . "$dir/shared/docker.sh"
-. "$dir/shared/flatpak.sh"
 . "$dir/shared/glab.sh"
 . "$dir/shared/grub.sh"
 . "$dir/shared/homebrew.sh"
@@ -41,7 +40,6 @@ for f in "${XDG_CONFIG_HOME:-$HOME/.config}"/bash.d/*; do
     . "$f" 2>/dev/null
 done
 
-flatpak_setup
 system_setup
 homebrew_setup
 glab_setup
