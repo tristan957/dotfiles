@@ -22,18 +22,18 @@ function __prompt_extras
     if git rev-parse --is-inside-work-tree &>/dev/null
         # These string trim shenanigans are because of
         # https://github.com/fish-shell/fish-shell/issues/12705
-        set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color blue) \b[$(string trim --right "$(fish_vcs_prompt '%s')")]"
+        set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color blue)""[$(string trim --right "$(fish_vcs_prompt '%s')")]"
     end
 
     # Python virtual environments are so fun
     if set -q VIRTUAL_ENV
-        set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color magenta) \b[$(basename "$VIRTUAL_ENV")]"
+        set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color magenta)""[$(basename "$VIRTUAL_ENV")]"
     end
 
     if command --query kubectl
         set -l kubectl_info (kubectl prompt ' > ' 2>/dev/null)
         if test $status -eq 0
-            set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color cyan) \b[$kubectl_info]"
+            set PROMPT_EXTRAS "$PROMPT_EXTRAS $(set_color cyan)""[$kubectl_info]"
         end
     end
 
@@ -92,5 +92,9 @@ function fish_prompt
     set -l last_status $status
     set -l cwd (prompt_pwd --dir-length=1)
 
-    printf "$(set_color --bold)$(set_color red) \b[$last_status $(__prompt_jobs) $(__prompt_time)] $(set_color green) \b[$(whoami)@$(__prompt_host)] $(set_color yellow) \b[$cwd]$(__prompt_extras) \b$(set_color normal)\n$(__prompt_mode_char) $(__prompt_user_char) "
+    printf '%s[%s %s %s] %s[%s@%s] %s[%s]%s%s\n%s %s ' \
+        "$(set_color --bold red)" "$last_status" "$(__prompt_jobs)" "$(__prompt_time)" \
+        "$(set_color green)" "$(whoami)" "$(__prompt_host)" \
+        "$(set_color yellow)" "$cwd" "$(__prompt_extras)" "$(set_color normal)" \
+        "$(__prompt_mode_char)" "$(__prompt_user_char)"
 end
