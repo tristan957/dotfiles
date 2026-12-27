@@ -78,7 +78,6 @@
           displayRef = "refs/notes/*";
           rewriteRef = "refs/notes/*";
         };
-        protocol.file.allow = "always";
         pull.rebase = true;
         rebase = {
           autosquash = true;
