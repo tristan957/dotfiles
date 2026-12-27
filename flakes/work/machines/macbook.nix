@@ -155,6 +155,7 @@
         which
         yaml-language-server
         yq
+        zig
       ]
       ++ [
         inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default
