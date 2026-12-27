@@ -6,3 +6,6 @@ vim.opt_local.modeline = false
 vim.opt_local.softtabstop = 4
 vim.opt_local.tabstop = 4
 vim.opt_local.textwidth = 72
+
+-- Keep the trailing space in the "-- " signature separator
+vim.b.minitrailspace_disable = true
