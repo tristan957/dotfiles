@@ -68,6 +68,7 @@
           signOff = true;
           signatureFile = "${./signatures/personal}";
         };
+        help.autocorrect = "prompt";
         init.defaultBranch = "master";
         log.date = "iso-local";
         merge = {
@@ -82,6 +83,7 @@
         rebase = {
           autosquash = true;
           autoStash = true;
+          missingCommitsCheck = "error";
           updateRefs = true;
         };
         rerere = {
