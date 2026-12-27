@@ -128,6 +128,9 @@ def main() -> int:
     if result is None:
         result = platform_appearance()
 
+    if result is None:
+        return 1
+
     print(result)
 
     return 0
