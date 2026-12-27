@@ -174,7 +174,7 @@
         ".compdb/"
 
         # Direnv
-        "/.direnv/"
+        ".direnv/"
         ".envrc"
 
         # devenv
@@ -186,33 +186,33 @@
         "/outgoing/"
 
         # JavaScript
-        "/node_modules/"
+        "node_modules/"
 
         # macOS
         ".DS_Store"
 
         # mypy
-        "/.mypy_cache/"
+        ".mypy_cache/"
 
         # NFS
         ".nfs*"
 
         # Python
-        "/__pycache__/"
+        "__pycache__/"
 
         # Pyright/basedpyright
         "pyrightconfig.json"
 
         # Ruff
-        "/.ruff_cache/"
+        ".ruff_cache/"
 
         # VSCode
         ".vscode/"
 
         # Zig
-        "/.zig-cache/"
-        "/zig-out/"
-        "/zig-pkg/"
+        ".zig-cache/"
+        "zig-out/"
+        "zig-pkg/"
       ];
     };
 
