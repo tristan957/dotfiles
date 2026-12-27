@@ -13,20 +13,22 @@ if TYPE_CHECKING:
         celsius: float
 
 
-PARSER = argparse.ArgumentParser(description="Convert Celsius to Farenheit")
+PARSER = argparse.ArgumentParser(description="Convert Celsius to Fahrenheit")
 PARSER.add_argument(
     "-e",
     "--exact",
     action="store_true",
     default=False,
-    help="print the exact value instead of truncating",
+    help="print the exact value instead of rounding",
 )
 PARSER.add_argument("celsius", type=float, help="Temperature in Celsius")
 ARGS = cast("Args", PARSER.parse_args())
 
 F = ARGS.celsius * 9 / 5 + 32
 
-if ARGS.exact or F.is_integer():
+if F.is_integer():
     print(int(F))
+elif ARGS.exact:
+    print(F)
 else:
     print(f"{F:.2f}")
