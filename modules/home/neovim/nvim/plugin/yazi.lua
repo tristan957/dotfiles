@@ -1,7 +1,9 @@
--- Open yazi in a floating Rex terminal
-if vim.env.REX_BLOCK == nil or vim.fn.executable("rex") == 0 or vim.fn.executable("yazi") == 0 then
+-- Open yazi in a floating terminal, using Rex when available
+if vim.fn.executable("yazi") == 0 then
   return
 end
+
+local in_rex = vim.env.REX_BLOCK ~= nil and vim.fn.executable("rex") == 1
 
 -- Runs inside Rex: float a terminal in the same window as this Neovim
 local FLOAT_SCRIPT = [[
@@ -21,13 +23,37 @@ local res = rex.session.new_layer({
 return { block_id = res.block_ids[1] }
 ]]
 
---- Open yazi in a floating Rex terminal, editing any files that get chosen
+--- Edit the files written by yazi's chooser, then remove the chooser file
 ---
----@param path string File to reveal, or directory to open
-local function open_yazi(path)
-  local cwd = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path)
-  local chooser_file = vim.fn.tempname()
+---@param chooser_file string
+---@param code integer Exit code of yazi
+---@return boolean edited Whether any files were opened
+local function edit_chosen(chooser_file, code)
+  local files = vim.uv.fs_stat(chooser_file) ~= nil and vim.fn.readfile(chooser_file) or {}
+  os.remove(chooser_file)
 
+  if code ~= 0 then
+    vim.notify("yazi exited with code " .. code, vim.log.levels.ERROR)
+    return false
+  end
+
+  for i, file in ipairs(files) do
+    if i == 1 then
+      vim.cmd.edit(vim.fn.fnameescape(file))
+    else
+      vim.cmd.badd(vim.fn.fnameescape(file))
+    end
+  end
+
+  return #files > 0
+end
+
+--- Run yazi in a floating Rex terminal
+---
+---@param command string[]
+---@param cwd string
+---@param chooser_file string
+local function open_rex(command, cwd, chooser_file)
   local function fail(msg)
     os.remove(chooser_file)
     vim.schedule(function()
@@ -39,7 +65,7 @@ local function open_yazi(path)
     block = vim.env.REX_BLOCK,
     cwd = cwd,
     bounds = { 0.05, 0.05, 0.9, 0.9 },
-    command = { "yazi", "--chooser-file=" .. chooser_file, path },
+    command = command,
   })
 
   vim.system(
@@ -54,30 +80,66 @@ local function open_yazi(path)
       -- Returns once yazi quits and the floating block goes away
       vim.system({ "rex", "wait", res.block_id }, { text = true }, function(waited)
         vim.schedule(function()
-          local files = vim.uv.fs_stat(chooser_file) ~= nil and vim.fn.readfile(chooser_file) or {}
-          os.remove(chooser_file)
-
-          if waited.code ~= 0 then
-            return vim.notify("yazi exited with code " .. waited.code, vim.log.levels.ERROR)
+          if edit_chosen(chooser_file, waited.code) then
+            vim.system({ "rex", "focus", vim.env.REX_BLOCK })
           end
-
-          if #files == 0 then
-            return
-          end
-
-          for i, file in ipairs(files) do
-            if i == 1 then
-              vim.cmd.edit(vim.fn.fnameescape(file))
-            else
-              vim.cmd.badd(vim.fn.fnameescape(file))
-            end
-          end
-
-          vim.system({ "rex", "focus", vim.env.REX_BLOCK })
         end)
       end)
     end
   )
+end
+
+--- Run yazi in a floating Neovim terminal
+---
+---@param command string[]
+---@param cwd string
+---@param chooser_file string
+local function open_nvim(command, cwd, chooser_file)
+  local buf = vim.api.nvim_create_buf(false, true)
+  vim.bo[buf].bufhidden = "wipe"
+
+  local width = math.floor(vim.o.columns * 0.9)
+  local height = math.floor(vim.o.lines * 0.9)
+  local win = vim.api.nvim_open_win(buf, true, {
+    relative = "editor",
+    width = width,
+    height = height,
+    col = math.floor((vim.o.columns - width) / 2),
+    row = math.floor((vim.o.lines - height) / 2),
+    style = "minimal",
+    title = " yazi ",
+  })
+
+  vim.fn.jobstart(command, {
+    cwd = cwd,
+    term = true,
+    on_exit = function(_, code)
+      vim.schedule(function()
+        -- Close the float first so that files open in the original window
+        if vim.api.nvim_win_is_valid(win) then
+          vim.api.nvim_win_close(win, true)
+        end
+        if vim.api.nvim_buf_is_valid(buf) then
+          vim.api.nvim_buf_delete(buf, { force = true })
+        end
+
+        edit_chosen(chooser_file, code)
+      end)
+    end,
+  })
+  vim.cmd.startinsert()
+end
+
+--- Open yazi in a floating terminal, editing any files that get chosen
+---
+---@param path string File to reveal, or directory to open
+local function open_yazi(path)
+  local cwd = vim.fn.isdirectory(path) == 1 and path or vim.fs.dirname(path)
+  local chooser_file = vim.fn.tempname()
+  local command = { "yazi", "--chooser-file=" .. chooser_file, path }
+
+  local open = in_rex and open_rex or open_nvim
+  open(command, cwd, chooser_file)
 end
 
 vim.keymap.set("n", "\\\\", function()
