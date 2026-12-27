@@ -3,7 +3,10 @@
 #   mkNixConf pkgs [./a.conf ./b.conf]
 #
 # Fragments are concatenated in order. The result is meant to be installed as
-# /etc/nix/nix.custom.conf (see scripts/install-nix-conf.sh).
+# /etc/nix/nix.custom.conf:
+#
+#   sudo install -m 644 "$(nix build --no-link --print-out-paths .#nix-conf)" \
+#     /etc/nix/nix.custom.conf
 #
 # Nix exits non-zero for invalid values but only warns about settings it does
 # not recognize, so the check also fails on "unknown setting" warnings.
