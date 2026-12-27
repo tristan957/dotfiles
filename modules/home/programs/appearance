@@ -97,8 +97,9 @@ def platform_appearance() -> Mode | None:
             except (OSError, subprocess.TimeoutExpired):
                 return None
 
+            # AppleInterfaceStyle is only set in dark mode
             if proc.returncode != 0:
-                return None
+                return Mode.LIGHT
 
             return Mode.DARK if proc.stdout.strip().lower() == str(Mode.DARK) else Mode.LIGHT
         case _:
