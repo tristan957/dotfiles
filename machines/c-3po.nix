@@ -95,7 +95,6 @@
         jdt-language-server
         lua-language-server
         nix-auth
-        nixd
         (lib.hiPrio rust-analyzer)
         shfmt
         svelte-language-server

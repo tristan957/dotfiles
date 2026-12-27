@@ -125,7 +125,6 @@
         muon
         mypy
         nix-auth
-        nixd
         pandoc
         pkgconf
         postgres-language-server

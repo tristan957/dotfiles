@@ -126,7 +126,6 @@
         # muon
         ninja
         nix-auth
-        nixd
         opentofu
         pkgconf
         postgres-language-server

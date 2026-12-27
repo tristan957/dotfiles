@@ -38,7 +38,6 @@ vim.api.nvim_create_autocmd("FileType", {
       "marksman",
       "muon",
       "nib",
-      -- "nixd",
       "nushell",
       "postgres_lsp",
       -- "pyrefly",

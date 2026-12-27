@@ -79,7 +79,6 @@
       muon
       ninja
       nix-auth
-      nixd
       pandoc
       postgres-language-server
       rr
