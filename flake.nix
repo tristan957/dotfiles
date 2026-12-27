@@ -70,11 +70,6 @@
     in {
       systems = import systems;
 
-      # Expose the evaluated flake-parts option set (debug.options,
-      # allSystems.<system>.options, ...) so editors/nixd can offer completion
-      # and docs for perSystem options like treefmt and pre-commit.
-      debug = true;
-
       imports = [
         {
           perSystem = {system, ...}: {
