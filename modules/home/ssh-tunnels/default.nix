@@ -160,39 +160,41 @@ in {
     }
 
     (lib.mkIf (isDarwin && tunnels != {}) {
-      launchd.agents = lib.mapAttrs' (name: tunnel:
-        lib.nameValuePair (serviceName name) {
-          enable = true;
-          config =
-            {
-              ProgramArguments = [tunnel.command] ++ sshArgs tunnel;
-              RunAtLoad = true;
-              KeepAlive = true;
-              ThrottleInterval = tunnel.restartSeconds;
-            }
-            // lib.optionalAttrs (tunnel.logFile != null) {
-              StandardErrorPath = tunnel.logFile;
-            };
-        })
-      tunnels;
+      launchd.agents =
+        lib.mapAttrs' (name: tunnel:
+          lib.nameValuePair (serviceName name) {
+            enable = true;
+            config =
+              {
+                ProgramArguments = [tunnel.command] ++ sshArgs tunnel;
+                RunAtLoad = true;
+                KeepAlive = true;
+                ThrottleInterval = tunnel.restartSeconds;
+              }
+              // lib.optionalAttrs (tunnel.logFile != null) {
+                StandardErrorPath = tunnel.logFile;
+              };
+          })
+        tunnels;
     })
 
     (lib.mkIf (!isDarwin && tunnels != {}) {
-      systemd.user.services = lib.mapAttrs' (name: tunnel:
-        lib.nameValuePair (serviceName name) {
-          Unit = {
-            Description = "SSH tunnel ${name}: ${tunnel.localAddress}:${toString tunnel.localPort} to ${tunnel.host}";
-            After = ["network-online.target"];
-            Wants = ["network-online.target"];
-          };
-          Service = {
-            ExecStart = lib.escapeShellArgs ([tunnel.command] ++ sshArgs tunnel);
-            Restart = "always";
-            RestartSec = tunnel.restartSeconds;
-          };
-          Install.WantedBy = ["default.target"];
-        })
-      tunnels;
+      systemd.user.services =
+        lib.mapAttrs' (name: tunnel:
+          lib.nameValuePair (serviceName name) {
+            Unit = {
+              Description = "SSH tunnel ${name}: ${tunnel.localAddress}:${toString tunnel.localPort} to ${tunnel.host}";
+              After = ["network-online.target"];
+              Wants = ["network-online.target"];
+            };
+            Service = {
+              ExecStart = lib.escapeShellArgs ([tunnel.command] ++ sshArgs tunnel);
+              Restart = "always";
+              RestartSec = tunnel.restartSeconds;
+            };
+            Install.WantedBy = ["default.target"];
+          })
+        tunnels;
     })
   ];
 }

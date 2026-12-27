@@ -13,7 +13,7 @@
       inputs = inputs.dotfiles.inputs // inputs;
       inherit homeModules;
     };
-  })) .extendModules {
+  })).extendModules {
   modules =
     [
       inputs.amzn.homeModules.default
