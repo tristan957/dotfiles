@@ -36,7 +36,7 @@ if command -v rlwrap &>/dev/null; then
 fi
 
 if command -v run0 &>/dev/null; then
-    alias run0='run0 --background'
+    alias run0='run0 --background='
 fi
 
 function 0x0() {
