@@ -98,16 +98,30 @@ local function open_nvim(command, cwd, chooser_file)
   local buf = vim.api.nvim_create_buf(false, true)
   vim.bo[buf].bufhidden = "wipe"
 
-  local width = math.floor(vim.o.columns * 0.9)
-  local height = math.floor(vim.o.lines * 0.9)
-  local win = vim.api.nvim_open_win(buf, true, {
-    relative = "editor",
-    width = width,
-    height = height,
-    col = math.floor((vim.o.columns - width) / 2),
-    row = math.floor((vim.o.lines - height) / 2),
-    style = "minimal",
-    title = " yazi ",
+  local function float_config()
+    local width = math.floor(vim.o.columns * 0.9)
+    local height = math.floor(vim.o.lines * 0.9)
+    return {
+      relative = "editor",
+      width = width,
+      height = height,
+      col = math.floor((vim.o.columns - width) / 2),
+      row = math.floor((vim.o.lines - height) / 2),
+    }
+  end
+
+  local win = vim.api.nvim_open_win(
+    buf,
+    true,
+    vim.tbl_extend("error", float_config(), { style = "minimal", title = " yazi " })
+  )
+
+  local resize = vim.api.nvim_create_autocmd("VimResized", {
+    callback = function()
+      if vim.api.nvim_win_is_valid(win) then
+        vim.api.nvim_win_set_config(win, float_config())
+      end
+    end,
   })
 
   vim.fn.jobstart(command, {
@@ -115,6 +129,8 @@ local function open_nvim(command, cwd, chooser_file)
     term = true,
     on_exit = function(_, code)
       vim.schedule(function()
+        vim.api.nvim_del_autocmd(resize)
+
         -- Close the float first so that files open in the original window
         if vim.api.nvim_win_is_valid(win) then
           vim.api.nvim_win_close(win, true)
