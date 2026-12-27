@@ -25,7 +25,7 @@ gpgkey=https://repo.charm.sh/yum/gpg.key' |
 
     # cloudflared
     # https://pkg.cloudflare.com/index.html#RHEL-generic
-    curl -fsSl https://pkg.cloudflare.com/cloudflared-ascii.repo |
+    curl -fsSL https://pkg.cloudflare.com/cloudflared-ascii.repo |
         sudo tee /etc/yum.repos.d/cloudflared.repo
 
     # Docker
@@ -33,7 +33,7 @@ gpgkey=https://repo.charm.sh/yum/gpg.key' |
         --from-repofile='https://download.docker.com/linux/fedora/docker-ce.repo'
 
     # Gleam
-    dnf copr enable --assumeyes frostyx/gleam
+    sudo dnf copr enable --assumeyes frostyx/gleam
 
     # Grafana (https://rpm.grafana.com/)
     echo '[grafana]
@@ -55,7 +55,7 @@ enabled=1
 gpgcheck=1
 repo_gpgcheck=0
 gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg' |
-        sudo tee -a /etc/yum.repos.d/google-cloud-sdk.repo
+        sudo tee /etc/yum.repos.d/google-cloud-sdk.repo
 
     # Hashicorp
     sudo dnf config-manager addrepo --assumeyes \
@@ -84,8 +84,8 @@ gpgkey=https://packages.cloud.google.com/yum/doc/rpm-package-key.gpg' |
         --from-repofile=https://rpm.releases.teleport.dev/teleport.repo
 
     # Terra
-    sudo dnf install --nogpgcheck --repofrompath --assumeyes \
-        'terra,https://repos.fyralabs.com/terra$releasever' terra-release
+    sudo dnf install --assumeyes --nogpgcheck \
+        --repofrompath 'terra,https://repos.fyralabs.com/terra$releasever' terra-release
 
     # VSCode
     sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc
@@ -102,7 +102,7 @@ gpgkey=https://packages.microsoft.com/keys/microsoft.asc' |
 
 function dnf_remove_repos() {
     # Why does Fedora install this by default
-    sudo dnf copr remove phracek/PyCharm
+    sudo dnf copr remove phracek/PyCharm || true
 }
 
 function dnf_install_packages() {
