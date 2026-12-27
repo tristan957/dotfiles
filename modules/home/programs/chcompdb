@@ -50,18 +50,27 @@ if not compdb_file.exists():
     print(f"Compilation database ({compdb_file}) does not exist", file=sys.stderr)
     exit(1)
 
+compdb_file = compdb_file.resolve()
+workspace = args.workspace.resolve()
 compdb_symlink = args.workspace / "compile_commands.json"
+
+if compdb_file == workspace / "compile_commands.json":
+    print(f"{compdb_file} is already the active database", file=sys.stderr)
+    exit(1)
+
+# Symlink targets are resolved relative to the directory containing the symlink
+target = os.path.relpath(compdb_file, workspace)
 
 try:
     compdb_symlink.unlink(missing_ok=True)
-    compdb_symlink.symlink_to(compdb_file)
+    compdb_symlink.symlink_to(target)
     if not args.quiet:
         ppath = printed_path(compdb_symlink)
-        print(f"Successfully created symlink ({ppath} -> {compdb_file})")
+        print(f"Successfully created symlink ({ppath} -> {target})")
 except Exception as e:
-    if not args.quiet:
-        ppath = printed_path(compdb_symlink)
-        print(
-            f"Failed to create symlink ({ppath} -> {compdb_file}): {str(e)}",
-            file=sys.stderr,
-        )
+    ppath = printed_path(compdb_symlink)
+    print(
+        f"Failed to create symlink ({ppath} -> {target}): {str(e)}",
+        file=sys.stderr,
+    )
+    exit(1)
