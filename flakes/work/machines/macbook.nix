@@ -26,7 +26,6 @@
         comlink
         delta
         deno
-        devenv
         difftastic
         direnv
         dotnet

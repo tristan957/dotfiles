@@ -23,7 +23,6 @@
       deno
       delta
       desktop-database
-      devenv
       difftastic
       direnv
       dotnet
