@@ -1,3 +1,0 @@
-[global]
-strict_env = true
-warn_timeout = "1h"

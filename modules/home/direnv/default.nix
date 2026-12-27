@@ -12,8 +12,12 @@
       nix-direnv = {
         enable = true;
       };
+      config = {
+        global = {
+          strict_env = true;
+          warn_timeout = "1h";
+        };
+      };
     };
-
-    xdg.configFile."direnv/direnv.toml".source = ./direnv.toml;
   };
 }
