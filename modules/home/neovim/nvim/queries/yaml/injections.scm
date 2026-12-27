@@ -44,3 +44,58 @@
   (#eq? @key "tasks")
   (#set! injection.language "sh")
 ))
+
+; Tangled Spindle workflows (.tangled/workflows/*.yml)
+((block_mapping_pair
+    key: (flow_node) @_steps
+    value: (block_node
+      (block_sequence
+        (block_sequence_item
+          (block_node
+            (block_mapping
+              (block_mapping_pair
+                key: (flow_node) @_command
+                value: (flow_node
+                  (plain_scalar
+                    (string_scalar) @injection.content)))))))))
+  (#filename-lua-match? "%.tangled/workflows/[^/]+%.ya?ml$")
+  (#eq? @_steps "steps")
+  (#eq? @_command "command")
+  (#set! injection.language "bash"))
+
+((block_mapping_pair
+    key: (flow_node) @_steps
+    value: (block_node
+      (block_sequence
+        (block_sequence_item
+          (block_node
+            (block_mapping
+              (block_mapping_pair
+                key: (flow_node) @_command
+                value: (flow_node
+                  [
+                    (double_quote_scalar)
+                    (single_quote_scalar)
+                  ] @injection.content))))))))
+  (#filename-lua-match? "%.tangled/workflows/[^/]+%.ya?ml$")
+  (#eq? @_steps "steps")
+  (#eq? @_command "command")
+  (#offset! @injection.content 0 1 0 -1)
+  (#set! injection.language "bash"))
+
+((block_mapping_pair
+    key: (flow_node) @_steps
+    value: (block_node
+      (block_sequence
+        (block_sequence_item
+          (block_node
+            (block_mapping
+              (block_mapping_pair
+                key: (flow_node) @_command
+                value: (block_node
+                  (block_scalar) @injection.content))))))))
+  (#filename-lua-match? "%.tangled/workflows/[^/]+%.ya?ml$")
+  (#eq? @_steps "steps")
+  (#eq? @_command "command")
+  (#offset! @injection.content 0 1 0 0)
+  (#set! injection.language "bash"))
