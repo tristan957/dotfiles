@@ -29,6 +29,7 @@
   "mini.statusline": { "branch": "main", "commit": "5b71f198cf3a2039d1786362274316841379b665" },
   "mini.surround": { "branch": "main", "commit": "77f376bdebb3440ad13bc40b48062b29bccb7577" },
   "mini.trailspace": { "branch": "main", "commit": "50b96b876a3d599d7d61696ba947ac02f890ab74" },
+  "mini.visits": { "branch": "main", "commit": "e6d8f658523db39d06c04dc07e0bc4c872d29dee" },
   "nluarepl": { "branch": "main", "commit": "2a15a3ac15f396959160909fb759e6b8e7691816" },
   "nvim-dap": { "branch": "master", "commit": "844fb68fb8716fb85e68e133668f4f195ac7aa5f" },
   "nvim-jdtls": { "branch": "master", "commit": "6e9d953f0b82bccdb834cfde0e893f3119c22592" },

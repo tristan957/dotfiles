@@ -10,6 +10,7 @@ return {
   dependencies = {
     "nvim-mini/mini.extra",
     "nvim-mini/mini.icons",
+    "nvim-mini/mini.visits",
   },
   config = function()
     local MiniPick = require("mini.pick")
@@ -96,6 +97,87 @@ return {
     map("<leader>sh", function()
       MiniExtra.pickers.history({ scope = "/" })
     end, "Open search history")
-    map("<leader><leader>", MiniPick.builtin.files, "Find files")
+
+    local file_commands = {
+      rg = { "rg", "--files", "--color=never" },
+      fd = { "fd", "--type=f", "--color=never" },
+      git = {
+        "git",
+        "-c",
+        "core.quotepath=false",
+        "ls-files",
+        "--deduplicate",
+        "--cached",
+        "--others",
+        "--exclude-standard",
+      },
+    }
+
+    --- MiniPick.builtin.files(), but listing previously visited files first
+    ---@param local_opts? { tool?: "rg"|"fd"|"git"|"fallback" }
+    ---@param opts? table Options forwarded to MiniPick.start()
+    local function visit_files(local_opts, opts)
+      local tool = (local_opts or {}).tool
+        or vim.iter({ "rg", "fd", "git" }):find(function(t)
+          return vim.fn.executable(t) == 1
+        end)
+        or "fallback"
+      assert(tool == "fallback" or file_commands[tool], "Wrong 'tool' for visit_files")
+
+      opts = vim.tbl_deep_extend("force", {
+        source = {
+          name = string.format("Files (%s)", tool),
+          show = MiniPick.config.source.show or function(buf_id, items, query)
+            MiniPick.default_show(buf_id, items, query, { show_icons = true })
+          end,
+        },
+      }, opts or {})
+
+      local cwd = vim.fs.normalize(vim.fn.fnamemodify(opts.source.cwd or vim.fn.getcwd(), ":p"))
+      local current = vim.api.nvim_buf_get_name(0)
+
+      local visited = {}
+      for _, path in ipairs(require("mini.visits").list_paths(cwd)) do
+        local relative = vim.fs.relpath(cwd, path)
+        if relative and path ~= current and vim.fn.filereadable(path) == 1 then
+          table.insert(visited, relative)
+        end
+      end
+
+      ---@param files string[]
+      ---@return string[]
+      local function prepend_visited(files)
+        local items, seen = {}, {}
+        for _, list in ipairs({ visited, files }) do
+          for _, item in ipairs(list) do
+            if item ~= "" and not seen[item] then
+              seen[item] = true
+              table.insert(items, item)
+            end
+          end
+        end
+        return items
+      end
+
+      if tool == "fallback" then
+        opts.source.items = vim.schedule_wrap(function()
+          local files = {}
+          for path, path_type in vim.fs.dir(cwd, { depth = math.huge }) do
+            if path_type == "file" then
+              table.insert(files, path)
+            end
+          end
+          MiniPick.set_picker_items(prepend_visited(files))
+        end)
+        return MiniPick.start(opts)
+      end
+
+      return MiniPick.builtin.cli(
+        { command = file_commands[tool], postprocess = prepend_visited },
+        opts
+      )
+    end
+
+    map("<leader><leader>", visit_files, "Find files")
   end,
 }
