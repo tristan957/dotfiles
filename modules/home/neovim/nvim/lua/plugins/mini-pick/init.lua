@@ -103,7 +103,7 @@ return {
       fd = { "fd", "--type=f", "--color=never" },
       git = {
         "git",
-        "-c",
+        "--config",
         "core.quotepath=false",
         "ls-files",
         "--deduplicate",
@@ -118,9 +118,12 @@ return {
     ---@param opts? table Options forwarded to MiniPick.start()
     local function visit_files(local_opts, opts)
       local tool = (local_opts or {}).tool
-        or vim.iter({ "rg", "fd", "git" }):find(function(t)
-          return vim.fn.executable(t) == 1
-        end)
+        or vim.iter({ "rg", "fd", "git" }):find(
+          ---@param t string
+          function(t)
+            return vim.fn.executable(t) == 1
+          end
+        )
         or "fallback"
       assert(tool == "fallback" or file_commands[tool], "Wrong 'tool' for visit_files")
 
@@ -134,27 +137,31 @@ return {
       }, opts or {})
 
       local cwd = vim.fs.normalize(vim.fn.fnamemodify(opts.source.cwd or vim.fn.getcwd(), ":p"))
-      local current = vim.api.nvim_buf_get_name(0)
+      local current = vim.fs.relpath(cwd, vim.api.nvim_buf_get_name(0))
 
       local visited = {}
       for _, path in ipairs(require("mini.visits").list_paths(cwd)) do
         local relative = vim.fs.relpath(cwd, path)
-        if relative and path ~= current and vim.fn.filereadable(path) == 1 then
+        if relative and vim.fn.filereadable(path) == 1 then
           table.insert(visited, relative)
         end
       end
 
+      --- Visited files first and the current file last
       ---@param files string[]
       ---@return string[]
-      local function prepend_visited(files)
+      local function saturate_visited(files)
         local items, seen = {}, {}
         for _, list in ipairs({ visited, files }) do
           for _, item in ipairs(list) do
-            if item ~= "" and not seen[item] then
+            if item ~= "" and item ~= current and not seen[item] then
               seen[item] = true
               table.insert(items, item)
             end
           end
+        end
+        if vim.list_contains(files, current) then
+          table.insert(items, current)
         end
         return items
       end
@@ -167,13 +174,13 @@ return {
               table.insert(files, path)
             end
           end
-          MiniPick.set_picker_items(prepend_visited(files))
+          MiniPick.set_picker_items(saturate_visited(files))
         end)
         return MiniPick.start(opts)
       end
 
       return MiniPick.builtin.cli(
-        { command = file_commands[tool], postprocess = prepend_visited },
+        { command = file_commands[tool], postprocess = saturate_visited },
         opts
       )
     end
