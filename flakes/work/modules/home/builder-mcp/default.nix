@@ -1,4 +1,10 @@
 {...}: {
+  programs.toolbox.aim = {
+    mcpServers = {
+      builder-mcp = {};
+    };
+  };
+
   programs.mcp = {
     servers.builder-mcp = {
       command = "builder-mcp";
