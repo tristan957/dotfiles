@@ -34,6 +34,7 @@
       kiro
       midway
       opencode
+      taskei-mcp
       toolbox
     ]);
 }
